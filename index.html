@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UZI Distribuidora — Catálogo e Gestão</title>
+<meta name="theme-color" content="#070d14">
+<meta property="og:title" content="UZI Distribuidora — Catálogo de doces e chocolates">
+<meta property="og:description" content="Escolha os produtos, monte o pedido e envie no WhatsApp em 1 minuto. Atacado em Juiz de Fora.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --navy:#070d14; --navy2:#0d1620; --navy3:#141f2c;
+  --gold:#c5a059; --gold-l:#e3c98f; --gold-d:#9a7c3d;
+  --verde:#25d366; --verde-esc:#0b2e1a;
+  --bg:#f6f4f1; --card:#fff; --ink:#1a1a1a; --muted:#7a736c;
+  --line:#e7e1d9; --sombra:0 6px 22px rgba(26,20,12,.08);
+  --fonte:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:var(--fonte);font-size:15px;line-height:1.45;background:var(--bg);color:var(--ink)}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit}
+.view{display:none}
+.view.on{display:block}
+#v-home{display:none}
+#v-home.on{display:flex;flex-direction:column}
+
+/* ============================ TELA DE ENTRADA ============================ */
+#v-home{min-height:100vh;background:
+  radial-gradient(1100px 620px at 78% -12%, rgba(197,160,89,.16), transparent 62%),
+  radial-gradient(760px 520px at 8% 108%, rgba(197,160,89,.09), transparent 60%),
+  linear-gradient(168deg,#070d14 0%,#0a121c 46%,#0e1926 100%);
+  color:#fff;position:relative;overflow:hidden}
+#v-home::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(197,160,89,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(197,160,89,.045) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(circle at 50% 40%,#000 20%,transparent 78%)}
+.home-wrap{position:relative;z-index:2;flex:1;display:grid;gap:38px;align-items:center;
+  max-width:1180px;margin:0 auto;padding:44px 24px 28px;width:100%}
+@media(min-width:900px){.home-wrap{grid-template-columns:1.08fr .92fr;gap:60px;padding:60px 40px 40px}}
+
+.marca{display:flex;align-items:center;gap:15px}
+.marca .escudo{width:60px;height:60px;border-radius:14px;flex:0 0 auto;
+  background:linear-gradient(150deg,#e9d29a,var(--gold) 52%,#a8843f);
+  display:grid;place-items:center;box-shadow:0 10px 30px rgba(197,160,89,.34)}
+.marca .escudo svg{width:34px;height:34px}
+.marca .uzi{font-size:30px;font-weight:800;letter-spacing:.14em;color:var(--gold-l);line-height:1}
+.marca .sub{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#8fa3b8;margin-top:5px}
+
+.home-titulo{margin:34px 0 0;font-size:clamp(30px,5.4vw,50px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.home-titulo .ouro{color:var(--gold);display:block}
+.home-sub{margin:20px 0 0;color:#9fb0c3;font-size:16px;max-width:44ch;line-height:1.6}
+.home-linha{width:74px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);
+  margin:26px 0 0;border-radius:3px}
+
+.portas{display:grid;gap:14px}
+.porta{display:flex;align-items:center;gap:16px;padding:22px;border-radius:18px;
+  text-align:left;transition:transform .18s ease,box-shadow .18s ease,border-color .18s;
+  border:1px solid transparent;width:100%}
+.porta:hover{transform:translateY(-3px)}
+.porta .ico{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto}
+.porta .ico svg{width:25px;height:25px}
+.porta .txt{flex:1;min-width:0}
+.porta .txt b{display:block;font-size:17px;letter-spacing:.06em;font-weight:800}
+.porta .txt small{display:block;font-size:13px;margin-top:3px;line-height:1.35}
+.porta .seta{font-size:19px;opacity:.55;flex:0 0 auto}
+
+.porta.cliente{background:#fff;color:#0a121c;box-shadow:0 14px 40px rgba(0,0,0,.32)}
+.porta.cliente .ico{background:#0a121c;color:var(--gold)}
+.porta.cliente .txt small{color:#6d7885}
+.porta.cliente:hover{box-shadow:0 20px 52px rgba(0,0,0,.42)}
+
+.porta.vendedor{background:rgba(255,255,255,.055);color:#fff;
+  border-color:rgba(197,160,89,.34);backdrop-filter:blur(6px)}
+.porta.vendedor .ico{background:rgba(197,160,89,.15);color:var(--gold)}
+.porta.vendedor .ico svg{stroke:var(--gold)}
+.porta.vendedor .txt small{color:#93a6ba}
+.porta.vendedor:hover{background:rgba(197,160,89,.1);border-color:rgba(197,160,89,.6)}
+
+.home-pe{padding:18px 24px 24px;display:flex;justify-content:space-between;
+  align-items:center;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#7186;color:#7b8ea3;position:relative;z-index:2}
+.home-pe .fe{letter-spacing:.16em;text-transform:uppercase;color:#6f8299}
+.home-pe .fe b{color:#9aa9ba;font-weight:600}
+
+/* ============================ LOJA ============================ */
+header.top{position:sticky;top:0;z-index:40;background:#fff;color:#111;
+  padding:11px 15px;display:flex;align-items:center;gap:11px;
+  box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.voltar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  color:#6b7076;flex:0 0 auto;background:#f1f2f4}
+.voltar svg{width:17px;height:17px}
+.voltar:hover{background:#e6e8eb;color:#111}
+.brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.brand .cubo{width:21px;height:21px;color:#f5c518;flex:0 0 auto}
+.brand b{font-size:12.5px;font-weight:800;letter-spacing:.09em;color:#111;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.brand b em{font-style:normal;color:#e0a800}
+.cartbtn{position:relative;width:42px;height:42px;border-radius:12px;background:#111;color:#f5c518;
+  display:grid;place-items:center;flex:0 0 auto}
+.cartbtn svg{width:19px;height:19px}
+.cartbtn .cnt{position:absolute;top:-5px;right:-5px;background:#f5c518;color:#111;
+  border-radius:99px;min-width:19px;height:19px;display:grid;place-items:center;
+  font-size:11px;font-weight:800;padding:0 5px;box-shadow:0 0 0 2px #fff}
+
+/* ---------- faixa do topo ---------- */
+.faixa{background:#fff;padding:14px 15px 0;max-width:1120px;margin:0 auto}
+.card-topo{background:#111;border-radius:22px;padding:22px 20px;color:#fff;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.card-topo .esq{flex:1;min-width:0}
+.eyebrow-cat{display:block;font-size:10.5px;letter-spacing:.2em;color:#8d9298;
+  font-weight:700;margin-bottom:11px;text-transform:uppercase}
+.card-topo h1{margin:0;font-size:clamp(19px,4.6vw,27px);line-height:1.2;font-weight:800;
+  letter-spacing:-.01em;color:#fff}
+.card-topo h1 em{font-style:normal;color:#f5c518;display:inline}
+.contador{background:#1e2126;border-radius:15px;padding:12px 14px;display:flex;
+  align-items:center;gap:11px;flex:0 0 auto}
+.contador svg{width:19px;height:19px;color:#f5c518;flex:0 0 auto}
+.contador b{display:block;font-size:19px;line-height:1;color:#fff;font-weight:800}
+.contador small{display:block;font-size:8.5px;letter-spacing:.08em;color:#8d9298;
+  margin-top:5px;line-height:1.25;font-weight:600}
+
+/* ---------- busca + categorias ---------- */
+.barra{position:sticky;top:64px;z-index:35;background:#fff;
+  padding:18px 15px 0;border-bottom:1px solid #eef0f2;max-width:1120px;margin:0 auto}
+.busca{display:flex;align-items:center;gap:11px;background:#f4f5f7;border:0;
+  border-radius:99px;padding:14px 20px}
+.busca input{border:0;outline:0;flex:1;font-size:13.5px;background:none;color:#111;
+  min-width:0;letter-spacing:.04em;font-weight:500}
+.busca input::placeholder{color:#9aa0a6;letter-spacing:.06em;font-weight:600;font-size:12px}
+.busca .lupa{width:17px;height:17px;color:#7c8288;flex:0 0 auto}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:15px 0 15px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:9px 16px;border-radius:99px;border:0;
+  background:#f1f2f4;font-size:11px;color:#5f656b;white-space:nowrap;
+  text-transform:uppercase;letter-spacing:.07em;font-weight:700;transition:.15s}
+.cat.on{background:#111;color:#fff}
+
+main{padding:16px 16px 132px;max-width:1120px;margin:0 auto}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grade{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:900px){.grade{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:var(--sombra);display:flex;flex-direction:column;position:relative}
+.card .foto{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;overflow:hidden;padding:8px}
+.card .foto img{width:100%;height:100%;object-fit:contain}
+.card .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .nome{font-size:12.5px;font-weight:600;line-height:1.3;color:#241f1a;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:33px}
+.card .preco{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+.card .preco small{font-size:10.5px;font-weight:600;color:var(--muted)}
+.card .tag{position:absolute;top:8px;left:8px;background:rgba(10,18,28,.85);color:var(--gold);
+  font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+.card .tag.esgotado{background:#b00020;color:#fff}
+.add{margin-top:auto;background:var(--navy);color:#fff;border-radius:10px;padding:9px;
+  font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.add:active{transform:scale(.97)}
+.add:disabled{background:#d8d2c9;color:#8b837a;cursor:not-allowed}
+.qtd{display:flex;align-items:center;justify-content:space-between;background:#f1ece4;
+  border-radius:10px;padding:4px;margin-top:auto}
+.qtd button{width:34px;height:30px;border-radius:8px;font-size:17px;font-weight:700;color:var(--navy);
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.qtd span{font-weight:700;font-size:14px}
+
+.barraCarrinho{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;
+  border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(26,20,12,.12);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px}
+.barraCarrinho.on{display:flex}
+.barraCarrinho .resumo{flex:1;min-width:0}
+.barraCarrinho .resumo b{font-size:16px;display:block;color:var(--navy)}
+.barraCarrinho .resumo small{color:var(--muted);font-size:11.5px}
+.barraCarrinho .ir{background:var(--verde);color:var(--verde-esc);font-weight:800;padding:13px 18px;
+  border-radius:12px;font-size:14px;white-space:nowrap}
+
+.fundo{position:fixed;inset:0;background:rgba(7,13,20,.58);backdrop-filter:blur(2px);z-index:60;display:none}
+.fundo.on{display:block}
+.painel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:70;
+  transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+.painel.on{transform:none}
+.painel .topo{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.painel .topo h2{margin:0;font-size:16.5px;flex:1}
+.painel .topo button{font-size:22px;color:var(--muted);width:34px;height:34px;border-radius:8px}
+.painel .corpo{flex:1;overflow-y:auto;padding:13px 16px;-webkit-overflow-scrolling:touch}
+.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item img{width:52px;height:52px;object-fit:contain;border-radius:8px;background:#faf8f5;flex:0 0 auto}
+.item .d{flex:1;min-width:0}
+.item .d b{font-size:12.5px;font-weight:600;display:block;line-height:1.3}
+.item .d small{color:var(--muted);font-size:11.5px}
+.item .c{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.item .del{color:#c0563f;font-size:11.5px;text-decoration:underline}
+.mini{display:flex;align-items:center;gap:6px}
+.mini button{width:26px;height:26px;border-radius:7px;background:#f1ece4;font-weight:700;color:var(--navy)}
+.mini span{min-width:18px;text-align:center;font-size:13px;font-weight:600}
+.campo{margin-top:13px}
+.campo label{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.05em;margin-bottom:5px;font-weight:600}
+.campo input,.campo textarea,.campo select{width:100%;border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;font-size:15px;background:#fdfcfa;color:var(--ink)}
+.campo input:focus,.campo textarea:focus,.campo select:focus{
+  outline:2px solid rgba(197,160,89,.4);border-color:var(--gold)}
+.campo textarea{min-height:60px;resize:vertical}
+.painel .pe{padding:13px 16px calc(13px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fdfcfa}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.total span{font-size:12.5px;color:var(--muted)}
+.total b{font-size:21px;color:var(--navy);letter-spacing:-.5px}
+.enviar{width:100%;background:var(--verde);color:var(--verde-esc);font-weight:800;font-size:15px;
+  padding:15px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:9px}
+.enviar:disabled{opacity:.45}
+.obs{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.4}
+.vazio{text-align:center;color:var(--muted);padding:36px 10px;font-size:13.5px}
+footer.rod{margin-top:24px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.6}
+footer.rod b{color:var(--navy)}
+.aviso{background:#fff8e8;border:1px solid #f0dfb9;color:#7a5c15;border-radius:12px;
+  padding:10px 12px;font-size:12px;margin:10px 0 0}
+
+/* ============================ VENDEDOR ============================ */
+#v-vendedor{min-height:100vh;background:linear-gradient(172deg,#070d14,#0b141e 60%,#101b27);color:#e6edf5}
+.vd-top{position:sticky;top:0;z-index:40;background:rgba(7,13,20,.93);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(197,160,89,.22);padding:11px 16px;display:flex;align-items:center;gap:12px}
+.vd-top .nm{flex:1;min-width:0}
+.vd-top .nm b{display:block;font-size:15px;color:#fff}
+.vd-top .nm small{color:#8fa3b8;font-size:11px}
+.vd-wrap{max-width:1060px;margin:0 auto;padding:18px 16px 60px}
+
+.vd-abas{display:flex;gap:6px;overflow-x:auto;padding:0 0 16px;scrollbar-width:none}
+.vd-abas::-webkit-scrollbar{display:none}
+.vd-aba{flex:0 0 auto;padding:9px 15px;border-radius:99px;font-size:13px;font-weight:600;
+  color:#93a6ba;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);white-space:nowrap}
+.vd-aba.on{background:var(--gold);color:#1b1405;border-color:var(--gold)}
+
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:18px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 15px}
+.kpi small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:#8fa3b8;margin-bottom:7px}
+.kpi b{font-size:23px;color:#fff;letter-spacing:-.5px;line-height:1}
+.kpi .sub{font-size:11.5px;color:#7d90a5;margin-top:5px}
+.kpi.ouro b{color:var(--gold-l)}
+.kpi.alerta b{color:#ff9f6e}
+
+.painel-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:16px;margin-bottom:14px}
+.painel-card h3{margin:0 0 13px;font-size:14px;color:#fff;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;font-weight:700}
+.painel-card h3 .mini-b{font-size:11.5px;font-weight:600;color:var(--gold);border:1px solid rgba(197,160,89,.4);
+  padding:5px 11px;border-radius:99px}
+
+.tabela{width:100%;border-collapse:collapse;font-size:12.5px}
+.tabela th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.09em;
+  color:#8fa3b8;padding:0 8px 9px;font-weight:600;white-space:nowrap}
+.tabela td{padding:9px 8px;border-top:1px solid rgba(255,255,255,.07);color:#cdd8e4;vertical-align:middle}
+.tabela tr:hover td{background:rgba(255,255,255,.025)}
+.tabela .nome-p{color:#fff;font-weight:600;max-width:230px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.tabela .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabela input{width:76px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:7px;padding:5px 7px;color:#fff;font-size:12.5px;text-align:right}
+.tabela input:focus{outline:none;border-color:var(--gold);background:rgba(197,160,89,.12)}
+.tabela input[type=text]{width:150px;text-align:left}
+.btn-mini{font-size:11.5px;padding:5px 9px;border-radius:7px;background:rgba(255,255,255,.08);color:#cdd8e4}
+.btn-mini:hover{background:rgba(255,255,255,.15);color:#fff}
+.btn-mini.perigo{color:#ff8a7a}
+.bolha{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:600}
+.bolha.ok{background:rgba(37,211,102,.16);color:#5fe08f}
+.bolha.baixo{background:rgba(255,159,110,.16);color:#ffb489}
+.bolha.zero{background:rgba(255,80,80,.16);color:#ff8a7a}
+.rolagem{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.vd-campo{margin-bottom:12px}
+.vd-campo label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;
+  color:#8fa3b8;margin-bottom:6px;font-weight:600}
+.vd-campo input,.vd-campo textarea,.vd-campo select{width:100%;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 12px;color:#fff;font-size:14px}
+.vd-campo input:focus,.vd-campo textarea:focus{outline:none;border-color:var(--gold)}
+.vd-btn{background:linear-gradient(135deg,var(--gold-l),var(--gold) 55%,var(--gold-d));
+  color:#1b1405;font-weight:700;font-size:13.5px;padding:12px 18px;border-radius:10px}
+.vd-btn.ghost{background:rgba(255,255,255,.07);color:#cdd8e4;border:1px solid rgba(255,255,255,.14)}
+.vd-btn.largo{width:100%}
+.duas-col{display:grid;gap:12px}
+@media(min-width:620px){.duas-col{grid-template-columns:1fr 1fr}}
+
+.pedido{border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px 14px;margin-bottom:10px;
+  background:rgba(255,255,255,.025)}
+.pedido .cab{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:7px}
+.pedido .cab b{font-size:13px;color:#fff}
+.pedido .cab .val{color:var(--gold-l);font-weight:700;font-size:14px;white-space:nowrap}
+.pedido .meta{font-size:11.5px;color:#8fa3b8;margin-bottom:8px;line-height:1.5}
+.pedido .it{font-size:11.5px;color:#b9c7d6;line-height:1.6}
+.pedido .acoes{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+
+.login-caixa{max-width:380px;margin:10vh auto 0;background:rgba(255,255,255,.045);
+  border:1px solid rgba(197,160,89,.3);border-radius:18px;padding:26px 24px;text-align:center}
+.login-caixa h2{margin:0 0 6px;font-size:19px;color:#fff}
+.login-caixa p{margin:0 0 18px;font-size:12.5px;color:#8fa3b8;line-height:1.5}
+.login-caixa input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+  border-radius:10px;padding:13px;color:#fff;font-size:18px;text-align:center;letter-spacing:.3em;margin-bottom:12px}
+.login-caixa input:focus{outline:none;border-color:var(--gold)}
+.login-caixa .dica{font-size:11px;color:#6f8299;margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- ==================== TELA DE ENTRADA ==================== -->
+<section id="v-home" class="view on">
+  <div class="home-wrap">
+    <div>
+      <div class="marca">
+        <div class="escudo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1b1405" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="uzi">UZI</div>
+          <div class="sub">Distribuidora</div>
+        </div>
+      </div>
+
+      <h1 class="home-titulo">
+        LOGÍSTICA E VENDAS
+        <span class="ouro">INTELIGENTES.</span>
+      </h1>
+      <p class="home-sub">
+        Catálogo de doces, chocolates e balas no atacado. Peça pelo celular e receba em Juiz de Fora.
+      </p>
+      <div class="home-linha"></div>
+    </div>
+
+    <div class="portas">
+      <button class="porta cliente" data-ir="loja">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </span>
+        <span class="txt">
+          <b>SOU CLIENTE</b>
+          <small>Ver catálogo e fazer pedidos</small>
+        </span>
+        <span class="seta">→</span>
+      </button>
+
+      <button class="porta vendedor" data-ir="vendedor">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span class="txt">
+          <b>VENDEDOR</b>
+          <small>Gestão completa da operação</small>
+        </span>
+        <span class="seta">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="home-pe">
+    <span class="fe">Jesus eu confio em <b>Vós</b></span>
+    <span>UZI Distribuidora · Juiz de Fora</span>
+  </div>
+</section>
+
+<!-- ==================== LOJA ==================== -->
+<section id="v-loja" class="view">
+  <header class="top">
+    <button class="voltar" data-ir="home" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="brand">
+      <svg class="cubo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+      </svg>
+      <b>UZI <em>DISTRIBUIDORA</em></b>
+    </div>
+    <button class="cartbtn" id="abrirCarrinho" aria-label="Abrir pedido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="cnt" id="cnt">0</span>
+    </button>
+  </header>
+
+  <div class="faixa">
+    <div class="card-topo">
+      <div class="esq">
+        <span class="eyebrow-cat">CATÁLOGO DIGITAL</span>
+        <h1>EXPLORE NOSSOS<br><em>PRODUTOS PREMIUM</em></h1>
+      </div>
+      <div class="contador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <div>
+          <b id="qtdDisponiveis">0</b>
+          <small>PRODUTOS<br>DISPONÍVEIS</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="barra">
+    <div class="busca">
+      <svg class="lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input id="q" type="search" placeholder="PESQUISAR NO CATÁLOGO..." autocomplete="off">
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+
+  <main>
+    <div class="grade" id="grade"></div>
+    <footer class="rod">
+      <b>UZI Distribuidora</b> · Victor Campos<br>
+      WhatsApp (32) 99973-1132 ·
+      <a href="mailto:uzidistribuidora@gmail.com" style="color:var(--gold);text-decoration:none">uzidistribuidora@gmail.com</a><br>
+      Instagram <a href="https://instagram.com/uzidistribuidora" target="_blank"
+        style="color:var(--gold);text-decoration:none;font-weight:600">@uzidistribuidora</a><br>
+      Preços sujeitos a alteração sem aviso. Frete combinado no WhatsApp.
+    </footer>
+  </main>
+
+  <div class="barraCarrinho" id="barraCarrinho">
+    <div class="resumo">
+      <b id="totalBarra">R$ 0,00</b>
+      <small id="itensBarra">0 itens</small>
+    </div>
+    <button class="ir" id="irPedido">Fazer pedido →</button>
+  </div>
+</section>
+
+<!-- ==================== VENDEDOR ==================== -->
+<section id="v-vendedor" class="view">
+  <div class="vd-top">
+    <button class="voltar" data-ir="home" aria-label="Voltar">←</button>
+    <div class="nm">
+      <b>Painel do Vendedor</b>
+      <small>UZI Distribuidora · gestão</small>
+    </div>
+    <button class="btn-mini" id="sairVd">Sair</button>
+  </div>
+
+  <div id="vdLogin">
+    <div class="login-caixa">
+      <h2>Acesso do vendedor</h2>
+      <p id="txtPin">Digite o PIN para abrir a gestão.</p>
+      <input id="pin" type="text" maxlength="20" placeholder="senha" autocomplete="off" style="letter-spacing:1px">
+      <div id="boxCriarPin" style="display:none">
+        <p style="margin:10px 0 0;font-size:12px;color:#8fa3b8">Repita o PIN para confirmar</p>
+        <input id="pin2" type="text" maxlength="20" placeholder="repita a senha" autocomplete="off">
+      </div>
+      <button class="vd-btn largo" id="entrarVd">Entrar</button>
+      <div class="dica" id="dicaPin"></div>
+    </div>
+  </div>
+
+  <div vd-wrap id="vdConteudo" style="display:none">
+    <div class="vd-wrap">
+      <div class="vd-abas" id="vdAbas">
+        <button class="vd-aba on" data-tab="painel">Painel</button>
+        <button class="vd-aba" data-tab="estoque">Estoque</button>
+        <button class="vd-aba" data-tab="agenda">Agenda de Visitas</button>
+        <button class="vd-aba" data-tab="financeiro">Financeiro</button>
+        <button class="vd-aba" data-tab="fornecedores">Fornecedores</button>
+        <button class="vd-aba" data-tab="planejamento">Planejamento</button>
+        <button class="vd-aba" data-tab="crm">Base CRM</button>
+        <button class="vd-aba" data-tab="pedidos">Pedidos</button>
+        <button class="vd-aba" data-tab="ajustes">Ajustes</button>
+      </div>
+      <div id="vdCorpo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CARRINHO ==================== -->
+<div class="fundo" id="fundo"></div>
+<aside class="painel" id="painel">
+  <div class="topo">
+    <h2>Seu pedido</h2>
+    <button id="fecharPainel">×</button>
+  </div>
+  <div class="corpo" id="corpoPainel"></div>
+  <div class="pe">
+    <div class="total"><span>Total do pedido</span><b id="totalPainel">R$ 0,00</b></div>
+    <button class="enviar" id="enviar">Enviar pedido no WhatsApp</button>
+    <div class="obs">O pedido abre no WhatsApp já escrito. Só confirmar e enviar.</div>
+  </div>
+</aside>
+
+<script>
+/* =======================================================================
+   DADOS DE ORIGEM (gerados no build)
+   ======================================================================= */
+const SEMENTE = [{"id": 1, "nome": "Achocolatado Toddynho 27un de 200ml cada", "cat": "Bebidas", "preco": 62.4, "ml": 54.5, "img": "img/1.jpg"}, {"id": 2, "nome": "Amendoim Grelhaditos Santa Helena - 60un de 24g", "cat": "Bomboniere", "preco": 33.54, "ml": 51.3, "img": "img/2.jpg"}, {"id": 3, "nome": "Amendoim Japonês Mendorato - 60un de 24g", "cat": "Bomboniere", "preco": 33.54, "ml": 49.99, "img": "img/3.jpg"}, {"id": 4, "nome": "Bala de Mel Arcor 600g", "cat": "Balas", "preco": 27.3, "ml": 20.12, "img": "img/4.jpg"}, {"id": 5, "nome": "Bala 7 Belo 500g", "cat": "Balas", "preco": 15.47, "ml": 10.9, "img": "img/5.jpg"}, {"id": 6, "nome": "Tic Tac 14un - 14,5g cada (Menta, Laranja,Morango,Frutas)", "cat": "Balas", "preco": 36.4, "ml": 25.5, "img": "img/6.jpg"}, {"id": 7, "nome": "Bala Butter Toffee 400g (Chocolate, Leite, Maracuja)", "cat": "Balas", "preco": 20.15, "ml": 19.99, "img": "img/7.jpg"}, {"id": 8, "nome": "Bala de Caramelo Embaré 660g", "cat": "Balas", "preco": 14.82, "ml": 13.04, "img": "img/8.jpg"}, {"id": 9, "nome": "Bala de Goma Dori Tubo - 30un", "cat": "Balas", "preco": 20.15, "ml": 18.82, "img": "img/9.jpg"}, {"id": 10, "nome": "Bala Dori Bolete 600g", "cat": "Balas", "preco": 11.44, "ml": 13.65, "img": "img/10.jpg"}, {"id": 11, "nome": "Bala Fini 12x15g (Minhoca,Beijo,Dentadura,Amora,Banana/Tubo:Morango C/eS/ açucar, TuitFrui,Azul,Uva,Colorido)", "cat": "Balas", "preco": 10.27, "ml": null, "img": "img/11.jpg"}, {"id": 12, "nome": "Bala Florestal de Café 500g", "cat": "Balas", "preco": 12.93, "ml": 45.9, "img": "img/12.jpg"}, {"id": 13, "nome": "Bala Fruittella Mastigável Morango16un", "cat": "Balas", "preco": 36.4, "ml": 46.84, "img": "img/13.jpg"}, {"id": 14, "nome": "Fruittella Dura 15un (Morango e Caramelo)", "cat": "Balas", "preco": 36.4, "ml": 56.97, "img": "img/14.jpg"}, {"id": 15, "nome": "Bala Gamadinho Dadinho 600g", "cat": "Balas", "preco": 20.41, "ml": null, "img": "img/15.jpg"}, {"id": 16, "nome": "Bala Halls Display 21un (Preto,Melancia,Morango, Uva Verde,Verde, Azul e Cereja)", "cat": "Balas", "preco": 26.65, "ml": null, "img": "img/16.jpg"}, {"id": 17, "nome": "Bala Hortelã Erlan 600g", "cat": "Balas", "preco": 8.38, "ml": null, "img": "img/17.jpg"}, {"id": 18, "nome": "Bala Icekiss 500g (Sortida,Morango,Azul,TutiFruti,Melão)", "cat": "Balas", "preco": 8.45, "ml": 19.9, "img": "img/18.jpg"}, {"id": 19, "nome": "Bala Macia Erlan Sortida 600g", "cat": "Balas", "preco": 7.21, "ml": 19.98, "img": "img/19.jpg"}, {"id": 20, "nome": "Bala Mastigável Azedinha Cory 500g (Morango, Uva,Melancia,Yogurt e Sortida)", "cat": "Balas", "preco": 8.45, "ml": null, "img": "img/20.jpg"}, {"id": 21, "nome": "Bala Menta Mastigável Santa Rita 500g", "cat": "Balas", "preco": 11.7, "ml": null, "img": "img/21.jpg"}, {"id": 22, "nome": "Bala Mastigável Lillith 500g (Maça Verde, Sortida)", "cat": "Balas", "preco": 8.45, "ml": null, "img": "img/22.jpg"}, {"id": 23, "nome": "Bala Mentos Stick Tubo 16un (Frutas,Mint,Frutas Vermelhas,TutiFruti,Yogurt,Fanta Laranja)", "cat": "Balas", "preco": 33.15, "ml": null, "img": "img/23.jpg"}, {"id": 24, "nome": "Bala Paçoquita 600g", "cat": "Balas", "preco": 12.74, "ml": null, "img": "img/24.jpg"}, {"id": 25, "nome": "Bala Pastilha de Hortelã Garoto 40un", "cat": "Balas", "preco": 38.48, "ml": null, "img": "img/25.jpg"}, {"id": 26, "nome": "Bala Lua Cheia 600g", "cat": "Balas", "preco": 11.38, "ml": null, "img": "img/26.jpg"}, {"id": 27, "nome": "Barra de Cereal Trio 12un (Morango,Brigadeiro,Castanha,Coco,Banana Aveia e Mel)", "cat": "Bomboniere", "preco": 18.6, "ml": 52.7, "img": "img/27.jpg"}, {"id": 28, "nome": "Bombom Lacta Ouro Branco 1kg - 50un", "cat": "Chocolates", "preco": 54.0, "ml": 68.95, "img": "img/28.jpg"}, {"id": 29, "nome": "Bombom Lacta Sonho de Valsa 1kg - 50un", "cat": "Chocolates", "preco": 54.0, "ml": 58.9, "img": "img/29.jpg"}, {"id": 30, "nome": "Bombom Serenata do Amor 825g 50un", "cat": "Chocolates", "preco": 46.68, "ml": 63.99, "img": "img/30.jpg"}, {"id": 31, "nome": "Bombom Lacta Oreo 540g", "cat": "Outros", "preco": 33.36, "ml": 29.43, "img": "img/31.jpg"}, {"id": 32, "nome": "Biscoito Look 20un", "cat": "Biscoitos", "preco": 54.0, "ml": null, "img": "img/32.jpg"}, {"id": 33, "nome": "Chiclete Bubbaloo Adams 60un (Morango,Hortelã,Uva,TitiFrut)", "cat": "Bomboniere", "preco": 14.64, "ml": 27.19, "img": "img/33.jpg"}, {"id": 34, "nome": "Chiclete Chiclets 280g (Hortelã,TutiFruti)", "cat": "Bomboniere", "preco": 27.0, "ml": 19.21, "img": "img/34.jpg"}, {"id": 35, "nome": "Chiclete Trident 21un(HerbalFresh,Intense,Morango,TutiFrut,Canela,Bluebery,Cereja,Hortelã,Menta,Melancia)", "cat": "Bomboniere", "preco": 35.99, "ml": 37.9, "img": "img/35.jpg"}, {"id": 36, "nome": "Chiclete Plutonita Arcor 180g (Baba de Bruxa e Cabeça de Abobora)", "cat": "Bomboniere", "preco": 8.22, "ml": null, "img": "img/36.jpg"}, {"id": 37, "nome": "Chiclete Trident 14un (Intense,Menta,Bluebery,Tutifruti e melancia)", "cat": "Bomboniere", "preco": 68.4, "ml": null, "img": "img/37.jpg"}, {"id": 38, "nome": "Chiclete Trident Garrafa", "cat": "Bomboniere", "preco": 44.4, "ml": 52.68, "img": "img/38.jpg"}, {"id": 39, "nome": "Huevitos Arcor 12un", "cat": "Bomboniere", "preco": 22.8, "ml": null, "img": "img/39.jpg"}, {"id": 40, "nome": "Chiclete Buzzy Tatuagem 100un(Hortelã,TutiFrut,Morango e Uva)", "cat": "Bomboniere", "preco": 9.36, "ml": null, "img": "img/40.jpg"}, {"id": 41, "nome": "Amassyxup 50un", "cat": "Bomboniere", "preco": 28.8, "ml": 62.51, "img": "img/41.jpg"}, {"id": 42, "nome": "Chocolate Disquete Dori 24x18g", "cat": "Chocolates", "preco": 38.4, "ml": 42.63, "img": "img/42.jpg"}, {"id": 43, "nome": "Chocolate Garoto Baton 30un (Ao Leite,Branco e DUO)", "cat": "Chocolates", "preco": 46.32, "ml": 51.95, "img": "img/43.jpg"}, {"id": 44, "nome": "Chocolate Garoto Caribe Banana 30un", "cat": "Chocolates", "preco": 86.4, "ml": 170.71, "img": "img/44.jpg"}, {"id": 45, "nome": "Chocolate Garoto Crocante 30un", "cat": "Chocolates", "preco": 86.4, "ml": 108.9, "img": "img/45.jpg"}, {"id": 46, "nome": "Chocolate Lacta 5 Star 18un", "cat": "Chocolates", "preco": 63.0, "ml": 87.62, "img": "img/46.jpg"}, {"id": 47, "nome": "Chocolate Lacta Diamante Negro 20g", "cat": "Chocolates", "preco": 32.4, "ml": null, "img": "img/47.jpg"}, {"id": 48, "nome": "Chocolate Lacta Laka Branco 20g", "cat": "Chocolates", "preco": 32.4, "ml": 78.9, "img": "img/48.jpg"}, {"id": 49, "nome": "Chocolate M&M's 18un", "cat": "Chocolates", "preco": 75.6, "ml": null, "img": "img/49.jpg"}, {"id": 50, "nome": "Chocolate M&M Tubo 12un", "cat": "Chocolates", "preco": 58.2, "ml": 74.99, "img": "img/50.jpg"}, {"id": 51, "nome": "Chocolate Nestlé Charge 30un", "cat": "Chocolates", "preco": 83.4, "ml": null, "img": "img/51.jpg"}, {"id": 52, "nome": "Chocolate Nestlé Chokito 30un", "cat": "Chocolates", "preco": 83.4, "ml": 133.9, "img": "img/52.jpg"}, {"id": 53, "nome": "Chocolate Nestlé Kit Kat 24un", "cat": "Chocolates", "preco": 72.0, "ml": 94.86, "img": "img/53.jpg"}, {"id": 54, "nome": "Chocolate Nestlé Lollo 30un", "cat": "Chocolates", "preco": 83.4, "ml": null, "img": "img/54.jpg"}, {"id": 55, "nome": "Chocolate Nestlé Prestígio 30un", "cat": "Chocolates", "preco": 83.4, "ml": 72.02, "img": "img/55.jpg"}, {"id": 56, "nome": "Trento 16un (Caramelo,Darck,Chocolate,Duo,Avela,Branco Darck,Maracujá,Limão,Chesekaque,Morango,Pistache,Trufas)", "cat": "Chocolates", "preco": 31.08, "ml": 33.99, "img": "img/56.jpg"}, {"id": 57, "nome": "Chocolate Snickers 20un (Chocolate,Duplo,Darck,Maracujá,Branco,Morango,Pé de Moleque)", "cat": "Chocolates", "preco": 63.6, "ml": 71.66, "img": "img/57.jpg"}, {"id": 58, "nome": "Chocolate Stick Sonho de Valsa/Ouro Branco 15un", "cat": "Chocolates", "preco": 33.48, "ml": null, "img": "img/58.jpg"}, {"id": 59, "nome": "Chocolate Suflair 20x50g", "cat": "Chocolates", "preco": 114.24, "ml": null, "img": "img/59.jpg"}, {"id": 60, "nome": "Chocolate Talento Diet 15x25g", "cat": "Chocolates", "preco": 66.84, "ml": null, "img": "img/60.jpg"}, {"id": 61, "nome": "Chocolate Talento 15x25g", "cat": "Chocolates", "preco": 46.2, "ml": 72.9, "img": "img/61.jpg"}, {"id": 62, "nome": "Chocolate Talento 12x85g", "cat": "Chocolates", "preco": 99.6, "ml": null, "img": "img/62.jpg"}, {"id": 63, "nome": "Doce de Amendoim Gibi 50un", "cat": "Bomboniere", "preco": 26.82, "ml": null, "img": "img/63.jpg"}, {"id": 64, "nome": "Doce Pé de Moça Ricco 20un", "cat": "Bomboniere", "preco": 21.36, "ml": 34.99, "img": "img/64.jpg"}, {"id": 65, "nome": "Doce Espeto Ricco 35un", "cat": "Bomboniere", "preco": 45.6, "ml": null, "img": "img/65.jpg"}, {"id": 66, "nome": "Drops Azedinho 15un", "cat": "Balas", "preco": 11.05, "ml": null, "img": "img/66.jpg"}, {"id": 67, "nome": "Guaravita 24un", "cat": "Bebidas", "preco": 25.2, "ml": null, "img": "img/67.jpg"}, {"id": 68, "nome": "Guaraviton (Açai e Ginseng)", "cat": "Bebidas", "preco": 28.8, "ml": 69.99, "img": "img/68.jpg"}, {"id": 69, "nome": "Guaraviton Super", "cat": "Bebidas", "preco": 30.6, "ml": 77.49, "img": "img/69.jpg"}, {"id": 70, "nome": "Guaraviton Zero 12un", "cat": "Bebidas", "preco": 31.8, "ml": 64.9, "img": "img/70.jpg"}, {"id": 71, "nome": "Isqueiro Bic Max 12un", "cat": "Embalagens", "preco": 53.4, "ml": null, "img": "img/71.jpg"}, {"id": 72, "nome": "Isqueiro Bic Mini 12un", "cat": "Embalagens", "preco": 43.8, "ml": 35.0, "img": "img/72.jpg"}, {"id": 73, "nome": "Kinder Joy 16un", "cat": "Chocolates", "preco": 132.0, "ml": 162.0, "img": "img/73.jpg"}, {"id": 74, "nome": "Paçoca Diet Santa Helena 24un", "cat": "Bomboniere", "preco": 30.54, "ml": 45.9, "img": "img/74.jpg"}, {"id": 75, "nome": "Paçoca Rolha Paçoquita 100un", "cat": "Bomboniere", "preco": 35.88, "ml": 48.68, "img": "img/75.jpg"}, {"id": 76, "nome": "Paçoca Santa Helena Quadrada 50un", "cat": "Bomboniere", "preco": 26.94, "ml": 38.99, "img": "img/76.jpg"}, {"id": 77, "nome": "Pirulito Cherry Pop 50un", "cat": "Bomboniere", "preco": 18.2, "ml": 45.19, "img": "img/77.jpg"}, {"id": 78, "nome": "Pirulito Dori Yogurte 50un", "cat": "Bomboniere", "preco": 16.84, "ml": null, "img": "img/78.jpg"}, {"id": 79, "nome": "Pirulito Maçã do Amor Peccin 24un", "cat": "Bomboniere", "preco": 9.75, "ml": 26.99, "img": "img/79.jpg"}, {"id": 80, "nome": "Pirulito Coração 50un", "cat": "Bomboniere", "preco": 11.7, "ml": 24.99, "img": "img/80.jpg"}, {"id": 81, "nome": "Pirulito Dipiloko 15un (Uva e Morango)", "cat": "Bomboniere", "preco": 22.75, "ml": 37.01, "img": "img/81.jpg"}, {"id": 82, "nome": "Pirulito Blong 672g(Morango,Energy,Melancia,Tutifruti,Uva,Beijo)", "cat": "Bomboniere", "preco": 14.82, "ml": null, "img": "img/82.jpg"}, {"id": 83, "nome": "Pilha Comum Panasonic Aa Pequena Caixa 52pçs", "cat": "Embalagens", "preco": 46.2, "ml": 55.99, "img": "img/83.jpg"}, {"id": 84, "nome": "Pilha Ultra Hyper Palito AAA com 40 Unidades Panasonic", "cat": "Embalagens", "preco": 47.34, "ml": 52.14, "img": "img/84.jpg"}, {"id": 85, "nome": "Queijo Polenguinho 72un", "cat": "Outros", "preco": 81.0, "ml": null, "img": "img/85.jpg"}, {"id": 86, "nome": "Cola Tree Bond c/12", "cat": "Embalagens", "preco": 19.14, "ml": null, "img": "img/86.jpg"}, {"id": 87, "nome": "Fósforo Queluz c/20", "cat": "Embalagens", "preco": 56.4, "ml": null, "img": "img/87.jpg"}, {"id": 88, "nome": "Lamina wilkinson 20cx, 3uncada", "cat": "Outros", "preco": 25.8, "ml": null, "img": "img/88.jpg"}, {"id": 89, "nome": "Chocolate Peccin Trento 464g 16un", "cat": "Chocolates", "preco": 42.25, "ml": null, "img": "img/89.jpg", "estoque": 0}, {"id": 90, "nome": "Kit 20 Biscoito de Maizena Piraquê 175g", "cat": "Biscoitos", "preco": 74.35, "ml": null, "img": "img/90.jpg", "estoque": 0}, {"id": 91, "nome": "Kit 20 Biscoito Maltado Vaquinha Piraquê 132g", "cat": "Biscoitos", "preco": 76.4, "ml": null, "img": "img/91.jpg", "estoque": 0}, {"id": 92, "nome": "Kit 20 Biscoito Wafer Piraquê Chocolate 100g", "cat": "Biscoitos", "preco": 66.75, "ml": null, "img": "img/92.jpg", "estoque": 0}, {"id": 93, "nome": "Kit 20 Biscoito Recheado Piraquê 160g", "cat": "Biscoitos", "preco": 77.25, "ml": null, "img": "img/93.jpg", "estoque": 0}, {"id": 94, "nome": "Caixa de Bombom Nestlé Especialidades 251g", "cat": "Chocolates", "preco": 24.9, "ml": null, "img": "img/94.jpg", "estoque": 0}, {"id": 95, "nome": "Bis Xtra Display 24un 45g", "cat": "Chocolates", "preco": 99.0, "ml": null, "img": "img/95.jpg", "estoque": 0}, {"id": 96, "nome": "Bombom Lindt Lindor ao Leite 112g", "cat": "Chocolates", "preco": 67.24, "ml": null, "img": "img/96.jpg", "estoque": 0}, {"id": 97, "nome": "Kit 2 Caixas Bombom Lindt Lindor 37g", "cat": "Chocolates", "preco": 57.6, "ml": null, "img": "img/97.jpg", "estoque": 0}, {"id": 98, "nome": "Trento Bites 12x40g", "cat": "Chocolates", "preco": 53.6, "ml": null, "img": "img/98.jpg", "estoque": 0}, {"id": 99, "nome": "Nutella Creme de Avelã 140g", "cat": "Mercearia", "preco": 21.6, "ml": null, "img": "img/99.jpg", "estoque": 0}, {"id": 100, "nome": "Kit 60un Bala Fini 15g", "cat": "Balas", "preco": 55.6, "ml": null, "img": "img/100.jpg", "estoque": 0}, {"id": 101, "nome": "Kit Potes Biscoito Vegano Amanteigado 250g", "cat": "Biscoitos", "preco": 94.9, "ml": null, "img": "img/101.jpg", "estoque": 0}, {"id": 102, "nome": "Kit 2cx Bala Mentos Slim Box Yogurt 12x24,1g", "cat": "Balas", "preco": 39.5, "ml": null, "img": "img/102.jpg", "estoque": 0}, {"id": 103, "nome": "Bala Líquida Spray 12un 25ml", "cat": "Balas", "preco": 37.9, "ml": null, "img": "img/103.jpg", "estoque": 0}, {"id": 104, "nome": "Chiclete Mentos Pure Fresh Sortido 60un", "cat": "Balas", "preco": 25.9, "ml": null, "img": "img/104.jpg", "estoque": 0}, {"id": 105, "nome": "Biscoito Amanteigado D'Gust 500g", "cat": "Biscoitos", "preco": 22.7, "ml": null, "img": "img/105.jpg", "estoque": 0}, {"id": 106, "nome": "Caixa de Chocolates Presente Páscoa 22 itens 770g", "cat": "Chocolates", "preco": 105.69, "ml": null, "img": "img/106.jpg", "estoque": 0}, {"id": 107, "nome": "Biscoito Vegano Amanteigado e Integral 250g", "cat": "Biscoitos", "preco": 19.99, "ml": null, "img": "img/107.jpg", "estoque": 0}, {"id": 108, "nome": "Kinder Ovo Playmobil 12un", "cat": "Chocolates", "preco": 173.5, "ml": null, "img": "img/108.jpg", "estoque": 0}, {"id": 109, "nome": "Lemon Pepper Tempero 40g / 80g / 250g", "cat": "Mercearia", "preco": 6.5, "ml": null, "img": "img/109.jpg", "estoque": 0}, {"id": 110, "nome": "Combo Batata Pringles 3un Churrasco", "cat": "Mercearia", "preco": 34.9, "ml": null, "img": "img/110.jpg", "estoque": 0}, {"id": 111, "nome": "Suco Kapo Del Valle Uva 200ml 12un", "cat": "Mercearia", "preco": 29.99, "ml": null, "img": "img/111.jpg", "estoque": 0}, {"id": 112, "nome": "Bala Halls Mini 18un Sem Açúcar", "cat": "Balas", "preco": 53.99, "ml": null, "img": "img/112.jpg", "estoque": 0}, {"id": 113, "nome": "Gotas de Chocolate Harald Melken 42% Cacau 1,010kg", "cat": "Chocolates", "preco": 49.9, "ml": null, "img": "img/113.jpg", "estoque": 0}];
+const CATEGORIAS = ["Bomboniere", "Chocolates", "Balas", "Biscoitos", "Bebidas", "Mercearia", "Embalagens", "Outros"];
+const WHATS_PADRAO = "5532999731132";
+
+const LS_DB   = "uzi-db-v2";
+const LS_CART = "uzi-carrinho-v2";
+const LS_SES  = "uzi-vendedor";
+
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const brl = v => "R$ " + Number(v||0).toFixed(2).replace(".", ",");
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,
+  m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* sha-256 da senha (a senha em texto nunca vai para o arquivo publicado) */
+async function hashSenha(txt){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+}
+const senhaAtual = () => DB.loja.pinHash || null;
+
+/* ---------- banco local ---------- */
+function seed(){
+  return {
+    versao: 2,
+    loja: {
+      nome: "UZI Distribuidora",
+      whats: WHATS_PADRAO,
+      // senha da area do vendedor: guarda so o hash sha-256, nunca o texto
+      pinHash: "1fe7ce6fdb4f577f071954cd174985300e5ccbae6a332ba334c60aebcdaecd10",
+      pin: null,
+      entrega: true,
+      frete: "Frete combinado no WhatsApp"
+    },
+    produtos: SEMENTE.map(p => ({
+      id: p.id, nome: p.nome, cat: p.cat, img: p.img || null,
+      preco: p.preco, custo: p.custo || null, ml: p.ml || null,
+      estoque: (p.estoque != null ? p.estoque : 100), ativo: true
+    })),
+    pedidos: [],
+    seqPedido: 1,
+    clientes: [],
+    visitas: [],
+    despesas: [],
+    vendas: [],
+    fornecedores: [],
+    metas: { mes: 0, vendas: 0 }
+  };
+}
+
+let DB;
+function carregarDB(){
+  try{
+    const bruto = JSON.parse(localStorage.getItem(LS_DB) || "null");
+    if(bruto && bruto.versao === 2 && Array.isArray(bruto.produtos)) return bruto;
+  }catch(e){}
+  return seed();
+}
+function salvarDB(){
+  try{ localStorage.setItem(LS_DB, JSON.stringify(DB)); }catch(e){}
+}
+DB = carregarDB();
+
+let carrinho = {};
+try{ carrinho = JSON.parse(localStorage.getItem(LS_CART) || "{}") || {}; }catch(e){ carrinho = {}; }
+const salvarCarrinho = () => { try{ localStorage.setItem(LS_CART, JSON.stringify(carrinho)); }catch(e){} };
+
+/* =======================================================================
+   ROTEADOR
+   ======================================================================= */
+let telaAtual = "home";
+function ir(tela){
+  telaAtual = tela;
+  $$(".view").forEach(v => v.classList.remove("on"));
+  const el = $("#v-" + tela);
+  if(el) el.classList.add("on");
+  window.scrollTo(0,0);
+  if(tela === "loja"){ renderLoja(); atualizaBarra(); }
+  if(tela === "vendedor"){ abrirVendedor(); }
+  if(location.hash !== "#" + tela) history.replaceState(null,"","#"+tela);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ir]");
+  if(b){ ir(b.dataset.ir); }
+});
+
+/* =======================================================================
+   LOJA
+   ======================================================================= */
+let catAtiva = "Todos";
+let busca = "";
+
+const ativos = () => DB.produtos.filter(p => p.ativo !== false);
+const achar  = id => DB.produtos.find(p => String(p.id) === String(id));
+
+function qtdDe(id){ return carrinho[id] || 0; }
+function totalItens(){ return Object.values(carrinho).reduce((a,b)=>a+b,0); }
+function totalReais(){
+  return Object.entries(carrinho).reduce((s,[id,q]) => {
+    const p = achar(id); return s + (p ? p.preco*q : 0);
+  }, 0);
+}
+
+function montarCategorias(){
+  const el = $("#cats");
+  if(!el || el.dataset.pronto) return;
+  el.dataset.pronto = "1";
+  const usadas = [...new Set(ativos().map(p => p.cat))];
+  const ordem = CATEGORIAS.filter(c => usadas.includes(c)).concat(usadas.filter(c => !CATEGORIAS.includes(c)));
+  const rotulo = c => c === "Todos" ? "Todas" : c;
+  ["Todos", ...ordem].forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "cat" + (i === 0 ? " on" : "");
+    b.textContent = rotulo(c);
+    b.onclick = () => {
+      catAtiva = c;
+      [...el.children].forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+      renderLoja();
+    };
+    el.appendChild(b);
+  });
+}
+
+function renderLoja(){
+  montarCategorias();
+  const g = $("#grade");
+  if(!g) return;
+  const contEl = $("#qtdDisponiveis");
+  if(contEl) contEl.textContent = ativos().filter(p => !(p.estoque != null && p.estoque <= 0)).length;
+  const q = busca.trim().toLowerCase();
+  const lista = ativos().filter(p => {
+    const okCat = catAtiva === "Todos" || p.cat === catAtiva;
+    const okQ = !q || p.nome.toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+
+  if(!lista.length){
+    g.innerHTML = '<div class="vazio">Nenhum produto encontrado.<br>Tente outro nome.</div>';
+    return;
+  }
+
+  g.innerHTML = lista.map(p => {
+    const q = qtdDe(p.id);
+    const semEstoque = (p.estoque != null && p.estoque <= 0);
+    const tag = semEstoque ? '<span class="tag esgotado">esgotado</span>' : "";
+    const acao = semEstoque
+      ? `<button class="add" disabled>Sem estoque</button>`
+      : (q > 0
+          ? `<div class="qtd">
+               <button data-menos="${p.id}">−</button>
+               <span>${q}</span>
+               <button data-mais="${p.id}">+</button>
+             </div>`
+          : `<button class="add" data-add="${p.id}">+ Adicionar</button>`);
+    return `<article class="card">
+      ${tag}
+      <div class="foto">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">` : ""}</div>
+      <div class="info">
+        <div class="nome">${esc(p.nome)}</div>
+        <div class="preco">${brl(p.preco)} <small>un.</small></div>
+        ${acao}
+      </div>
+    </article>`;
+  }).join("");
+}
+
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  const mais = e.target.closest("[data-mais]");
+  const menos = e.target.closest("[data-menos]");
+  const del = e.target.closest("[data-del]");
+  if(add){ carrinho[add.dataset.add] = 1; salvarCarrinho(); renderLoja(); atualizaBarra(); }
+  if(mais){ const id = mais.dataset.mais; carrinho[id] = (carrinho[id]||0)+1; salvarCarrinho(); renderLoja(); atualizaBarra(); if(painelAberto()) desenhaPainel(); }
+  if(menos){
+    const id = menos.dataset.menos;
+    carrinho[id] = (carrinho[id]||0) - 1;
+    if(carrinho[id] <= 0) delete carrinho[id];
+    salvarCarrinho(); renderLoja(); atualizaBarra(); if(painelAberto()) desenhaPainel();
+  }
+  if(del){
+    delete carrinho[del.dataset.del];
+    salvarCarrinho(); renderLoja(); atualizaBarra(); desenhaPainel();
+  }
+});
+
+function atualizaBarra(){
+  const n = totalItens(), t = totalReais();
+  if($("#cnt")) $("#cnt").textContent = n;
+  if($("#barraCarrinho")) $("#barraCarrinho").classList.toggle("on", n > 0);
+  if($("#totalBarra")) $("#totalBarra").textContent = brl(t);
+  if($("#itensBarra")) $("#itensBarra").textContent = n + (n===1?" item":" itens");
+  if($("#totalPainel")) $("#totalPainel").textContent = brl(t);
+}
+
+/* ---------- painel do carrinho ---------- */
+const painelAberto = () => $("#painel").classList.contains("on");
+
+function desenhaPainel(){
+  const corpo = $("#corpoPainel");
+  const ids = Object.keys(carrinho).filter(id => achar(id));
+  if(!ids.length){
+    corpo.innerHTML = '<div class="vazio">Seu pedido está vazio.<br>Escolha os produtos no catálogo.</div>';
+    $("#enviar").disabled = true;
+    return;
+  }
+  $("#enviar").disabled = false;
+
+  const itens = ids.map(id => {
+    const p = achar(id), q = carrinho[id];
+    return `<div class="item">
+      ${p.img ? `<img src="${esc(p.img)}" alt="">` : ""}
+      <div class="d">
+        <b>${esc(p.nome)}</b>
+        <small>${brl(p.preco)} × ${q} = <b style="color:#0a121c">${brl(p.preco*q)}</b></small>
+      </div>
+      <div class="c">
+        <div class="mini">
+          <button data-menos="${id}">−</button><span>${q}</span><button data-mais="${id}">+</button>
+        </div>
+        <button class="del" data-del="${id}">remover</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  corpo.innerHTML = itens + `
+    <div class="campo">
+      <label>Seu nome</label>
+      <input id="fNome" type="text" placeholder="Nome de quem está pedindo" value="${esc(localStorage.getItem('uzi-nome')||'')}">
+    </div>
+    <div class="campo">
+      <label>Telefone (para contato)</label>
+      <input id="fTel" type="tel" inputmode="tel" placeholder="(32) 9 9999-9999" value="${esc(localStorage.getItem('uzi-tel')||'')}">
+    </div>
+    <div class="campo">
+      <label>Loja / condomínio (opcional)</label>
+      <input id="fLoja" type="text" placeholder="Ex: Padaria Central, Cond. Alfa" value="${esc(localStorage.getItem('uzi-loja')||'')}">
+    </div>
+    <div class="campo">
+      <label>Entrega ou retirada</label>
+      <select id="fModo">
+        <option value="Entrega">Entrega em Juiz de Fora</option>
+        <option value="Retirada">Retirar no local</option>
+        <option value="A combinar">A combinar no WhatsApp</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label>Observação (opcional)</label>
+      <textarea id="fObs" placeholder="Sabores, horário, ponto de referência..."></textarea>
+    </div>
+    <div class="aviso">O frete e o valor final são confirmados no WhatsApp.</div>`;
+}
+
+function abrirPainel(){ desenhaPainel(); $("#fundo").classList.add("on"); $("#painel").classList.add("on"); }
+function fecharPainel(){ $("#fundo").classList.remove("on"); $("#painel").classList.remove("on"); }
+
+$("#abrirCarrinho").onclick = abrirPainel;
+$("#irPedido").onclick = abrirPainel;
+$("#fecharPainel").onclick = fecharPainel;
+$("#fundo").onclick = fecharPainel;
+$("#q").oninput = e => { busca = e.target.value; renderLoja(); };
+
+/* ---------- envio do pedido ---------- */
+$("#enviar").onclick = () => {
+  const ids = Object.keys(carrinho).filter(id => achar(id));
+  if(!ids.length) return;
+  const nome = ($("#fNome")?.value||"").trim();
+  const tel  = ($("#fTel")?.value||"").trim();
+  const loja = ($("#fLoja")?.value||"").trim();
+  const modo = $("#fModo")?.value || "A combinar";
+  const obs  = ($("#fObs")?.value||"").trim();
+
+  localStorage.setItem("uzi-nome", nome);
+  localStorage.setItem("uzi-tel", tel);
+  localStorage.setItem("uzi-loja", loja);
+
+  /* grava o pedido na base do vendedor */
+  const itensPedido = ids.map(id => {
+    const p = achar(id), q = carrinho[id];
+    return { id:p.id, nome:p.nome, preco:p.preco, qtd:q, total:+(p.preco*q).toFixed(2) };
+  });
+
+  DB.pedidos.unshift({
+    num: DB.seqPedido++,
+    data: new Date().toISOString(),
+    cliente: nome || "(não informado)",
+    telefone: tel,
+    local: loja,
+    modo, obs,
+    itens: itensPedido,
+    total: +itensPedido.reduce((s,i)=>s+i.total,0).toFixed(2),
+    status: "Novo"
+  });
+  salvarDB();
+
+  const linhas = itensPedido.map(i => `• ${i.qtd}x ${i.nome} — ${brl(i.total)}`);
+
+  const texto =
+`*PEDIDO — ${DB.loja.nome.toUpperCase()}*
+${nome ? "Nome: "+nome : "Nome: (não informado)"}${tel ? "\nTelefone: "+tel : ""}${loja ? "\nLoja/local: "+loja : ""}
+Recebimento: ${modo}
+
+*Itens:*
+${linhas.join("\n")}
+
+*Total dos produtos: ${brl(totalReais())}*
+${obs ? "\nObs: "+obs : ""}
+${modo === "Entrega" ? "\n"+DB.loja.frete : ""}
+
+Pedido feito pelo catálogo online.`;
+
+  window.open(`https://wa.me/${DB.loja.whats}?text=${encodeURIComponent(texto)}`, "_blank");
+};
+
+/* =======================================================================
+   VENDEDOR
+   ======================================================================= */
+let logado = sessionStorage.getItem(LS_SES) === "1";
+let abaVd = "painel";
+
+function abrirVendedor(){
+  const login = $("#vdLogin"), cont = $("#vdConteudo");
+  if(logado){
+    login.style.display = "none";
+    cont.style.display = "block";
+    desenhaVendedor();
+  }else{
+    login.style.display = "block";
+    cont.style.display = "none";
+    $("#dicaPin").textContent = "";
+    const caixa = $("#boxCriarPin"), txt = $("#txtPin");
+    if(caixa){
+      caixa.style.display = "none";
+      if(txt) txt.textContent = "Digite o PIN para abrir a gestão.";
+    }
+    setTimeout(() => $("#pin")?.focus(), 120);
+  }
+}
+
+$("#entrarVd").onclick = entrar;
+$("#pin")?.addEventListener("keydown", e => { if(e.key === "Enter") entrar(); });
+async function entrar(){
+  const v = ($("#pin")?.value||"").trim();
+
+  /* primeiro acesso: ainda nao existe senha -> o dono cria uma aqui */
+  if(!senhaAtual()){
+    const caixa = $("#boxCriarPin"), txt = $("#txtPin");
+    if(caixa && caixa.style.display === "none"){
+      caixa.style.display = "block";
+      if(txt) txt.textContent = "Primeiro acesso: crie o seu PIN (4 a 6 dígitos).";
+      $("#dicaPin").textContent = "";
+      setTimeout(() => $("#pin")?.focus(), 100);
+      return;
+    }
+    const v2 = ($("#pin2")?.value||"").trim();
+    if(v.length < 4){
+      $("#dicaPin").textContent = "Use pelo menos 4 caracteres.";
+      $("#dicaPin").style.color = "#ff8a7a"; return;
+    }
+    if(v !== v2){
+      $("#dicaPin").textContent = "Os dois PINs não batem.";
+      $("#dicaPin").style.color = "#ff8a7a"; return;
+    }
+    DB.loja.pinHash = await hashSenha(v);
+    DB.loja.pin = null;
+    salvarDB();
+    logado = true;
+    sessionStorage.setItem(LS_SES,"1");
+    $("#pin").value = ""; if($("#pin2")) $("#pin2").value = "";
+    abrirVendedor();
+    alert("PIN criado. Guarde bem: é a sua chave do painel.");
+    return;
+  }
+
+  if((await hashSenha(v)) === senhaAtual()){
+    logado = true;
+    sessionStorage.setItem(LS_SES,"1");
+    abrirVendedor();
+  }else{
+    $("#dicaPin").textContent = "PIN incorreto. Tente novamente.";
+    $("#dicaPin").style.color = "#ff8a7a";
+  }
+}
+$("#sairVd").onclick = () => { logado = false; sessionStorage.removeItem(LS_SES); ir("home"); };
+
+$("#vdAbas").onclick = e => {
+  const b = e.target.closest("[data-tab]");
+  if(!b) return;
+  abaVd = b.dataset.tab;
+  $$("#vdAbas .vd-aba").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  desenhaVendedor();
+};
+
+const hoje = () => new Date().toISOString().slice(0,10);
+
+function desenhaVendedor(){
+  const c = $("#vdCorpo");
+  if(!c) return;
+  const mapa = {
+    painel: telaPainel, estoque: telaProdutos, agenda: telaAgenda,
+    financeiro: telaFinanceiro, fornecedores: telaFornecedores,
+    planejamento: telaPlanejamento, crm: telaCRM,
+    pedidos: telaPedidos, ajustes: telaAjustes
+  };
+  c.innerHTML = (mapa[abaVd] || telaPainel)();
+  ligarVendedor();
+}
+
+/* ---------- painel ---------- */
+function telaPainel(){
+  const pedidos = DB.pedidos;
+  const deHoje = pedidos.filter(p => p.data.slice(0,10) === hoje());
+  const fatHoje = deHoje.reduce((s,p)=>s+p.total,0);
+  const fatTotal = pedidos.reduce((s,p)=>s+p.total,0);
+  const baixo = DB.produtos.filter(p => p.estoque != null && p.estoque > 0 && p.estoque <= 5);
+  const zerado = DB.produtos.filter(p => p.estoque != null && p.estoque <= 0);
+  const novos = pedidos.filter(p => p.status === "Novo").length;
+
+  /* mais vendidos */
+  const cont = {};
+  pedidos.forEach(p => p.itens.forEach(i => { cont[i.nome] = (cont[i.nome]||0) + i.qtd; }));
+  const top = Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+  return `
+  <div class="kpis">
+    <div class="kpi"><small>Pedidos hoje</small><b>${deHoje.length}</b>
+      <div class="sub">${novos} novo(s) aguardando</div></div>
+    <div class="kpi ouro"><small>Faturamento hoje</small><b>${brl(fatHoje)}</b>
+      <div class="sub">total geral ${brl(fatTotal)}</div></div>
+    <div class="kpi"><small>Produtos ativos</small><b>${DB.produtos.filter(p=>p.ativo!==false).length}</b>
+      <div class="sub">de ${DB.produtos.length} cadastrados</div></div>
+    <div class="kpi ${(baixo.length+zerado.length)?'alerta':''}"><small>Estoque baixo</small><b>${baixo.length+zerado.length}</b>
+      <div class="sub">${zerado.length} esgotado(s)</div></div>
+  </div>
+
+  <div class="painel-card">
+    <h3>Últimos pedidos <button class="mini-b" data-tab-jump="pedidos">ver todos</button></h3>
+    ${pedidos.length ? pedidos.slice(0,4).map(p => `
+      <div class="pedido">
+        <div class="cab"><b>#${p.num} · ${esc(p.cliente)}</b><span class="val">${brl(p.total)}</span></div>
+        <div class="meta">${new Date(p.data).toLocaleString("pt-BR")} · ${esc(p.modo)} · ${p.itens.length} item(ns)</div>
+      </div>`).join("") : '<div class="vazio" style="padding:16px">Nenhum pedido ainda.<br>Quando alguém pedir pelo catálogo, aparece aqui.</div>'}
+  </div>
+
+  ${top.length ? `<div class="painel-card">
+    <h3>Mais vendidos</h3>
+    <div class="rolagem"><table class="tabela">
+      <thead><tr><th>Produto</th><th class="num">Unidades</th></tr></thead>
+      <tbody>${top.map(([n,q]) => `<tr><td class="nome-p" title="${esc(n)}">${esc(n)}</td><td class="num">${q}</td></tr>`).join("")}</tbody>
+    </table></div>
+  </div>` : ""}
+
+  <div class="painel-card">
+    <h3>Atalhos</h3>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="vd-btn" data-tab-jump="produtos">Gerenciar produtos</button>
+      <button class="vd-btn ghost" data-tab-jump="pedidos">Ver pedidos</button>
+      <button class="vd-btn ghost" data-tab-jump="ajustes">Ajustes</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- produtos ---------- */
+let filtroProd = "";
+function telaProdutos(){
+  const lista = DB.produtos.filter(p => !filtroProd || p.nome.toLowerCase().includes(filtroProd.toLowerCase()));
+  return `
+  <div class="painel-card">
+    <h3>Produtos <button class="mini-b" id="novoProd">+ Novo</button></h3>
+    <div class="vd-campo" style="margin-bottom:14px">
+      <input id="buscaProd" type="text" placeholder="Filtrar por nome..." value="${esc(filtroProd)}">
+    </div>
+    <div id="formNovo" style="display:none;border:1px solid rgba(197,160,89,.3);border-radius:12px;
+         padding:14px;margin-bottom:14px;background:rgba(197,160,89,.05)">
+      <div class="duas-col">
+        <div class="vd-campo"><label>Nome</label><input id="npNome" type="text" placeholder="Ex: Bala X 500g"></div>
+        <div class="vd-campo"><label>Categoria</label>
+          <select id="npCat">${CATEGORIAS.map(c=>`<option>${c}</option>`).join("")}<option>Outros</option></select></div>
+      </div>
+      <div class="duas-col">
+        <div class="vd-campo"><label>Preço de venda (R$)</label><input id="npPreco" type="number" step="0.01" min="0" placeholder="0,00"></div>
+        <div class="vd-campo"><label>Custo (R$)</label><input id="npCusto" type="number" step="0.01" min="0" placeholder="0,00"></div>
+      </div>
+      <div class="vd-campo"><label>Estoque</label><input id="npEstoque" type="number" min="0" value="100"></div>
+      <button class="vd-btn largo" id="salvarNovo">Adicionar produto</button>
+    </div>
+    <div class="rolagem">
+      <table class="tabela">
+        <thead><tr>
+          <th>Produto</th><th>Cat.</th><th class="num">Custo</th><th class="num">Venda</th>
+          <th class="num">Margem</th><th class="num">Estoque</th><th></th>
+        </tr></thead>
+        <tbody>
+          ${lista.map(p => {
+            const marg = (p.custo && p.preco) ? Math.round(((p.preco-p.custo)/p.preco)*100) : null;
+            const est = p.estoque;
+            const classe = est<=0 ? "zero" : (est<=5 ? "baixo" : "ok");
+            return `<tr>
+              <td class="nome-p" title="${esc(p.nome)}">${esc(p.nome)}${p.ativo===false?' <span class="bolha zero">inativo</span>':''}</td>
+              <td style="font-size:11px;color:#8fa3b8">${esc(p.cat)}</td>
+              <td class="num"><input type="number" step="0.01" min="0" data-campo="custo" data-id="${p.id}" value="${p.custo!=null?p.custo:''}" placeholder="—"></td>
+              <td class="num"><input type="number" step="0.01" min="0" data-campo="preco" data-id="${p.id}" value="${p.preco}"></td>
+              <td class="num" style="color:#8fa3b8">${marg!=null?marg+"%":"—"}</td>
+              <td class="num"><input type="number" min="0" data-campo="estoque" data-id="${p.id}" value="${est}"></td>
+              <td class="num" style="white-space:nowrap">
+                <span class="bolha ${classe}">${est<=0?"0":est}</span>
+                <button class="btn-mini" data-toggle="${p.id}">${p.ativo===false?"ativar":"pausar"}</button>
+              </td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="aviso" style="margin-top:14px">
+      Alterar custo, preço ou estoque grava na hora. O botão <b>pausar</b> esconde o produto do catálogo sem apagar.
+    </div>
+  </div>`;
+}
+
+
+/* ---------- AGENDA DE VISITAS (com mapa e rotas) ---------- */
+const mapsBusca = (end) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(end);
+
+function rotaGoogle(paradas){
+  if(!paradas.length) return "";
+  const o = encodeURIComponent(paradas[0]);
+  const d = encodeURIComponent(paradas[paradas.length-1]);
+  const meio = paradas.slice(1,-1).map(p=>encodeURIComponent(p)).join("|");
+  let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+o+"&destination="+d;
+  if(meio) u += "&waypoints="+meio;
+  return u;
+}
+
+function telaAgenda(){
+  const vs = [...DB.visitas].sort((a,b)=> (a.data+a.hora).localeCompare(b.data+b.hora));
+  const hj = hoje();
+  const pendentes = vs.filter(v => v.status !== "Feita");
+  const doDia = pendentes.filter(v => v.data === hj);
+  const clientes = DB.clientes;
+
+  const cartao = (v, comRota) => {
+    const end = v.endereco || "";
+    return `<div class="pedido">
+      <div class="cab">
+        <b>${esc(v.nome)}</b>
+        <span class="val">${v.data.split("-").reverse().join("/")} ${esc(v.hora)}</span>
+      </div>
+      <div class="meta">
+        ${esc(v.tipo)}${v.assunto ? " · "+esc(v.assunto) : ""}
+        ${end ? "<br>📍 "+esc(end) : "<br>⚠ sem endereço — não dá para traçar rota"}
+        ${v.obs ? "<br>"+esc(v.obs) : ""}
+      </div>
+      <div class="acoes">
+        ${end ? `<a class="btn-mini" style="text-decoration:none" target="_blank"
+            href="${mapsBusca(end)}">ver no mapa</a>` : ""}
+        <button class="btn-mini" data-vfeita="${v.id}">feita</button>
+        <button class="btn-mini perigo" data-vdel="${v.id}">remover</button>
+      </div>
+    </div>`;
+  };
+
+  const comEndereco = doDia.filter(v => v.endereco);
+  const linkRotaDia = comEndereco.length >= 2 ? rotaGoogle(comEndereco.map(v=>v.endereco)) : "";
+
+  return `
+  <div class="painel-card">
+    <h3>Novo agendamento <button class="mini-b" id="novaVisita">+ Abrir</button></h3>
+    <div id="formVisita" style="display:none;border:1px solid rgba(197,160,89,.3);border-radius:12px;
+         padding:14px;margin-bottom:0;background:rgba(197,160,89,.05)">
+      <div class="vd-campo"><label>Assunto da visita</label>
+        <input id="nvAssunto" type="text" placeholder="Ex: apresentar catálogo"></div>
+      <div class="vd-campo"><label>Cliente</label>
+        <select id="nvCliente">
+          <option value="">— digitar manualmente —</option>
+          ${clientes.map((c,i)=>`<option value="${i}">${esc(c.nome)}${c.local?" · "+esc(c.local):""}</option>`).join("")}
+        </select>
+      </div>
+      <div class="vd-campo"><label>Nome / local</label>
+        <input id="nvNome" type="text" placeholder="Ex: Padaria Central"></div>
+      <div class="vd-campo"><label>Endereço (para o mapa e a rota)</label>
+        <input id="nvEnd" type="text" placeholder="Rua, número e bairro — ex: R Halfeld, 500, Centro, Juiz de Fora">
+      </div>
+      <div class="duas-col">
+        <div class="vd-campo"><label>Data</label><input id="nvData" type="date" value="${hj}"></div>
+        <div class="vd-campo"><label>Horário</label><input id="nvHora" type="time" value="09:00"></div>
+      </div>
+      <div class="vd-campo"><label>Tipo</label>
+        <select id="nvTipo">
+          <option>Visita presencial</option><option>Apresentação</option>
+          <option>Pedido</option><option>Cobrança</option><option>Pós-venda</option>
+        </select></div>
+      <div class="vd-campo"><label>Observações</label>
+        <textarea id="nvObs" placeholder="O que levar, melhor horário, ponto de referência..."></textarea></div>
+      <button class="vd-btn largo" id="salvarVisita">Marcar agenda</button>
+    </div>
+  </div>
+
+  ${doDia.length ? `<div class="painel-card">
+    <h3>Rota de hoje <span class="mini-b" style="border:0;color:#8fa3b8">${doDia.length} parada(s)</span></h3>
+    ${doDia.length >= 2 && linkRotaDia
+      ? `<a class="vd-btn largo" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px"
+           target="_blank" href="${linkRotaDia}">Abrir rota no Google Maps (${comEndereco.length} paradas)</a>`
+      : `<div class="aviso" style="margin:0 0 12px">${doDia.length < 2
+          ? "Agende mais de uma visita hoje para gerar a rota."
+          : "As visitas de hoje não têm endereço cadastrado."}</div>`}
+    ${doDia.map(v=>cartao(v,true)).join("")}
+  </div>` : ""}
+
+  <div class="painel-card">
+    <h3>Compromissos agendados</h3>
+    ${pendentes.length
+      ? pendentes.map(v=>cartao(v)).join("")
+      : `<div class="vazio" style="padding:22px">
+           <div style="font-size:34px;margin-bottom:10px">📅</div>
+           <b style="color:#cdd8e4">Nenhum compromisso marcado</b><br>
+           Toque em "+ Abrir" para agendar a primeira visita.
+         </div>`}
+  </div>
+
+  <div class="painel-card">
+    <h3>Como funciona a rota</h3>
+    <p style="font-size:12px;color:#8fa3b8;line-height:1.7;margin:0">
+      Cada visita com <b style="color:#cdd8e4">endereço preenchido</b> ganha um botão "ver no mapa".
+      Marcando duas ou mais visitas no mesmo dia, aparece o botão de <b style="color:#cdd8e4">rota completa</b>:
+      o Google Maps abre com todas as paradas na ordem do horário.<br><br>
+      A rota é calculada pelo Google Maps — gratuita, sem cadastro e sem chave de API.
+    </p>
+  </div>`;
+}
+
+/* ---------- FINANCEIRO (multi-marketplace) ---------- */
+const CANAIS_BASE = ["Loja física","WhatsApp","Shopee","TikTok Shop","Mercado Livre","Site próprio"];
+
+function canais(){
+  const usados = [...new Set((DB.vendas||[]).map(v=>v.canal))];
+  return [...new Set([...CANAIS_BASE, ...usados])];
+}
+
+function telaFinanceiro(){
+  const mes = new Date().toISOString().slice(0,7);
+  const vendas = (DB.vendas||[]).filter(v => v.data.slice(0,7) === mes);
+  const pedidosMes = DB.pedidos.filter(p => p.data.slice(0,7) === mes && p.status !== "Cancelado");
+
+  const fatVendas = vendas.reduce((s,v)=>s+Number(v.valor||0),0);
+  const fatPedidos = pedidosMes.reduce((s,p)=>s+p.total,0);
+  const faturamento = fatVendas + fatPedidos;
+
+  const despMes = DB.despesas.filter(d => d.data.slice(0,7) === mes);
+  const despesa = despMes.reduce((s,d)=>s+Number(d.valor||0),0);
+
+  /* CMV: custo dos produtos vendidos nos pedidos + custo informado nas vendas */
+  let cmv = 0;
+  pedidosMes.forEach(p => p.itens.forEach(i => {
+    const pr = achar(i.id);
+    if(pr && pr.custo) cmv += pr.custo * i.qtd;
+  }));
+  vendas.forEach(v => { if(v.custo) cmv += Number(v.custo); });
+
+  const lucro = faturamento - despesa - cmv;
+  const pedidosQtd = pedidosMes.length + vendas.length;
+  const margem = faturamento > 0 ? Math.round((lucro/faturamento)*100) : 0;
+
+  /* por canal */
+  const porCanal = {};
+  vendas.forEach(v => {
+    porCanal[v.canal] = porCanal[v.canal] || {valor:0, qtd:0};
+    porCanal[v.canal].valor += Number(v.valor||0);
+    porCanal[v.canal].qtd += 1;
+  });
+  if(pedidosMes.length){
+    porCanal["WhatsApp"] = porCanal["WhatsApp"] || {valor:0, qtd:0};
+    porCanal["WhatsApp"].valor += fatPedidos;
+    porCanal["WhatsApp"].qtd += pedidosMes.length;
+  }
+  const listaCanais = Object.entries(porCanal).sort((a,b)=>b[1].valor-a[1].valor);
+
+  const barra = (pct, cor) => `<div style="height:7px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden;margin-top:6px">
+      <div style="height:100%;width:${pct}%;background:${cor};border-radius:99px"></div></div>`;
+
+  return `
+  <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi" style="border-left:3px solid var(--gold)">
+      <small>Faturamento total</small><b>${brl(faturamento)}</b>
+      <div class="sub">${mes.split("-").reverse().join("/")}</div></div>
+    <div class="kpi" style="border-right:3px solid #5fe08f">
+      <small>Lucro operacional</small>
+      <b style="color:${lucro>=0?'#5fe08f':'#ff8a7a'}">${brl(lucro)}</b>
+      <div class="sub">margem ${margem}%</div></div>
+    <div class="kpi" style="border-right:3px solid #fff">
+      <small>Pedidos realizados</small><b>${pedidosQtd}</b>
+      <div class="sub">${listaCanais.length} canal(is)</div></div>
+  </div>
+
+  <div class="painel-card" style="background:linear-gradient(135deg,#0a121c,#16232f);border-color:rgba(197,160,89,.3)">
+    <h3 style="font-size:15px;letter-spacing:.08em">INTELIGÊNCIA FINANCEIRA</h3>
+    <p style="font-size:12.5px;color:#93a6ba;margin:0 0 14px;line-height:1.6">
+      Extraia seus dados para análise externa em segundos.
+    </p>
+    <button class="vd-btn largo" id="baixarRelatorio">⬇ Baixar relatório completo</button>
+    <div style="font-size:11px;color:#7d90a5;margin-top:10px">
+      Inclui vendas por canal, despesas, CMV, lucro e estoque — em CSV para Excel.
+    </div>
+  </div>
+
+  <div class="painel-card">
+    <h3>Faturamento por canal <button class="mini-b" id="novaVenda">+ Lançar venda</button></h3>
+
+    <div id="formVenda" style="display:none;border:1px solid rgba(197,160,89,.3);border-radius:12px;
+         padding:14px;margin-bottom:14px;background:rgba(197,160,89,.05)">
+      <div class="duas-col">
+        <div class="vd-campo"><label>Canal / marketplace</label>
+          <select id="nvCanalV">${canais().map(c=>`<option>${c}</option>`).join("")}</select></div>
+        <div class="vd-campo"><label>Valor da venda (R$)</label>
+          <input id="nvValorV" type="number" step="0.01" min="0" placeholder="0,00"></div>
+      </div>
+      <div class="duas-col">
+        <div class="vd-campo"><label>Custo do produto (R$)</label>
+          <input id="nvCustoV" type="number" step="0.01" min="0" placeholder="opcional"></div>
+        <div class="vd-campo"><label>Taxa do marketplace (R$)</label>
+          <input id="nvTaxaV" type="number" step="0.01" min="0" placeholder="opcional"></div>
+      </div>
+      <div class="vd-campo"><label>Data</label><input id="nvDataV" type="date" value="${hoje()}"></div>
+      <button class="vd-btn largo" id="salvarVenda">Lançar venda</button>
+    </div>
+
+    ${listaCanais.length ? listaCanais.map(([c,d])=>{
+      const pct = faturamento > 0 ? Math.round((d.valor/faturamento)*100) : 0;
+      return `<div style="padding:9px 0;border-top:1px solid rgba(255,255,255,.06)">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#cdd8e4">
+          <span>${esc(c)} <span style="color:#7d90a5;font-size:11px">· ${d.qtd} venda(s)</span></span>
+          <b style="color:#e3c98f">${brl(d.valor)}</b>
+        </div>
+        ${barra(pct,'linear-gradient(90deg,#e3c98f,#c5a059)')}
+        <div style="font-size:10.5px;color:#7d90a5;margin-top:3px">${pct}% do faturamento</div>
+      </div>`;
+    }).join("") : '<div class="vazio" style="padding:14px">Nenhuma venda lançada neste mês.<br>Toque em "+ Lançar venda".</div>'}
+  </div>
+
+  <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+    <div class="kpi"><small>Despesas do mês</small><b>${brl(despesa)}</b>
+      <div class="sub">${despMes.length} lançamento(s)</div></div>
+    <div class="kpi"><small>CMV estimado</small><b>${brl(cmv)}</b>
+      <div class="sub">custo da mercadoria vendida</div></div>
+  </div>
+
+  <div class="painel-card">
+    <h3>Lançar despesa <button class="mini-b" id="novaDespesa">+ Lançar</button></h3>
+    <div id="formDespesa" style="display:none;border:1px solid rgba(197,160,89,.3);border-radius:12px;
+         padding:14px;margin-bottom:14px;background:rgba(197,160,89,.05)">
+      <div class="duas-col">
+        <div class="vd-campo"><label>Descrição</label><input id="ndDesc" type="text" placeholder="Ex: Combustível"></div>
+        <div class="vd-campo"><label>Valor (R$)</label><input id="ndValor" type="number" step="0.01" min="0" placeholder="0,00"></div>
+      </div>
+      <div class="duas-col">
+        <div class="vd-campo"><label>Data</label><input id="ndData" type="date" value="${hoje()}"></div>
+        <div class="vd-campo"><label>Tipo</label>
+          <select id="ndTipo"><option>Operacional</option><option>Compra de mercadoria</option><option>Transporte</option><option>Taxa de marketplace</option><option>Imposto</option><option>Outro</option></select></div>
+      </div>
+      <button class="vd-btn largo" id="salvarDespesa">Lançar despesa</button>
+    </div>
+    ${despMes.length ? `<div class="rolagem"><table class="tabela">
+      <thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th class="num">Valor</th><th></th></tr></thead>
+      <tbody>${despMes.map(d=>`<tr>
+        <td style="white-space:nowrap">${d.data.split("-").reverse().join("/")}</td>
+        <td class="nome-p">${esc(d.desc)}</td>
+        <td style="font-size:11px;color:#8fa3b8">${esc(d.tipo)}</td>
+        <td class="num">${brl(d.valor)}</td>
+        <td class="num"><button class="btn-mini perigo" data-ddel="${d.id}">×</button></td>
+      </tr>`).join("")}</tbody>
+    </table></div>` : '<div class="vazio" style="padding:14px">Nenhuma despesa lançada neste mês.</div>'}
+  </div>`;
+}
+
+/* ---------- relatório completo em CSV ---------- */
+function baixarRelatorio(){
+  const linhas = [];
+  const add = (...c) => linhas.push(c.map(v => {
+    const t = String(v==null?"":v);
+    return /[";\n]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t;
+  }).join(";"));
+
+  add("RELATÓRIO FINANCEIRO — " + DB.loja.nome);
+  add("Gerado em", new Date().toLocaleString("pt-BR"));
+  add("");
+
+  add("== VENDAS POR CANAL ==");
+  add("Canal","Data","Valor","Custo","Taxa");
+  (DB.vendas||[]).forEach(v => add(v.canal, v.data, v.valor, v.custo||"", v.taxa||""));
+  add("");
+
+  add("== PEDIDOS DO CATÁLOGO ==");
+  add("Pedido","Data","Cliente","Local","Modo","Total","Status");
+  DB.pedidos.forEach(p => add(p.num, p.data.slice(0,10), p.cliente, p.local, p.modo, p.total, p.status));
+  add("");
+
+  add("== ITENS DOS PEDIDOS ==");
+  add("Pedido","Produto","Qtd","Preço un.","Total");
+  DB.pedidos.forEach(p => p.itens.forEach(i =>
+    add(p.num, i.nome, i.qtd, i.preco, i.total)));
+  add("");
+
+  add("== DESPESAS ==");
+  add("Data","Descrição","Tipo","Valor");
+  DB.despesas.forEach(d => add(d.data, d.desc, d.tipo, d.valor));
+  add("");
+
+  add("== ESTOQUE ATUAL ==");
+  add("Produto","Categoria","Custo","Venda","Margem %","Estoque","Ativo");
+  DB.produtos.forEach(p => {
+    const m = (p.custo && p.preco) ? Math.round(((p.preco-p.custo)/p.preco)*100) : "";
+    add(p.nome, p.cat, p.custo||"", p.preco, m, p.estoque, p.ativo===false?"não":"sim");
+  });
+  add("");
+
+  add("== CLIENTES (CRM) ==");
+  add("Nome","Telefone","Local","Bairro","Tipo","Interesse");
+  DB.clientes.forEach(c => add(c.nome, c.tel, c.local, c.bairro, c.tipo, c.interesse));
+
+  const blob = new Blob(["\uFEFF" + linhas.join("\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "relatorio-uzi-" + hoje() + ".csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- FORNECEDORES ---------- */
+function telaFornecedores(){
+  const fs = DB.fornecedores;
+  return `
+  <div class="painel-card">
+    <h3>Fornecedores <button class="mini-b" id="novoForn">+ Novo</button></h3>
+    <div id="formForn" style="display:none;border:1px solid rgba(197,160,89,.3);border-radius:12px;
+         padding:14px;margin-bottom:14px;background:rgba(197,160,89,.05)">
+      <div class="duas-col">
+        <div class="vd-campo"><label>Nome</label><input id="nfNome" type="text" placeholder="Ex: Atacadão Doces"></div>
+        <div class="vd-campo"><label>Telefone / WhatsApp</label><input id="nfTel" type="tel" placeholder="(32) 99999-9999"></div>
+      </div>
+      <div class="vd-campo"><label>O que fornece</label><input id="nfProd" type="text" placeholder="Ex: chocolates Lacta"></div>
+      <button class="vd-btn largo" id="salvarForn">Adicionar</button>
+    </div>
+    ${fs.length ? fs.map(f=>`
+      <div class="pedido">
+        <div class="cab"><b>${esc(f.nome)}</b><span class="val" style="font-size:12px">${esc(f.tel||"")}</span></div>
+        <div class="meta">${esc(f.prod||"")}</div>
+        <div class="acoes"><button class="btn-mini perigo" data-fdel="${f.id}">remover</button></div>
+      </div>`).join("") : '<div class="vazio" style="padding:16px">Nenhum fornecedor cadastrado.</div>'}
+  </div>`;
+}
+
+/* ---------- PLANEJAMENTO ---------- */
+function telaPlanejamento(){
+  const mes = new Date().toISOString().slice(0,7);
+  const pedidosMes = DB.pedidos.filter(p => p.data.slice(0,7) === mes && p.status !== "Cancelado");
+  const vendido = pedidosMes.reduce((s,p)=>s+p.total,0);
+  const meta = Number(DB.metas.mes||0);
+  const pct = meta > 0 ? Math.min(100, Math.round((vendido/meta)*100)) : 0;
+
+  const top = {};
+  pedidosMes.forEach(p=>p.itens.forEach(i=>{ top[i.nome]=(top[i.nome]||0)+i.qtd; }));
+  const campeoes = Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const parados = DB.produtos.filter(p => p.ativo!==false && !top[p.nome]).slice(0,6);
+
+  return `
+  <div class="painel-card">
+    <h3>Meta do mês</h3>
+    <div class="vd-campo"><label>Meta de vendas (R$)</label>
+      <input id="metaMes" type="number" step="0.01" min="0" value="${meta||""}" placeholder="0,00"></div>
+    <button class="vd-btn" id="salvarMeta">Salvar meta</button>
+    <div style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#8fa3b8;margin-bottom:7px">
+        <span>${brl(vendido)} vendido</span><span>${pct}%</span>
+      </div>
+      <div style="height:11px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#e3c98f,#c5a059);border-radius:99px"></div>
+      </div>
+      <div style="font-size:11.5px;color:#7d90a5;margin-top:8px">
+        ${meta>0 ? (vendido>=meta ? "Meta batida. Parabéns!" : "Faltam "+brl(meta-vendido)+" para a meta.") : "Defina uma meta para acompanhar."}
+      </div>
+    </div>
+  </div>
+
+  <div class="painel-card">
+    <h3>Produtos que mais saíram</h3>
+    ${campeoes.length ? `<div class="rolagem"><table class="tabela">
+      <thead><tr><th>Produto</th><th class="num">Unid.</th></tr></thead>
+      <tbody>${campeoes.map(([n,q])=>`<tr><td class="nome-p">${esc(n)}</td><td class="num">${q}</td></tr>`).join("")}</tbody>
+    </table></div>` : '<div class="vazio" style="padding:14px">Ainda sem vendas neste mês.</div>'}
+  </div>
+
+  <div class="painel-card">
+    <h3>Sem saída neste mês</h3>
+    <p style="font-size:11.5px;color:#8fa3b8;margin:0 0 12px">Considere promoção, combinar com outro produto ou parar de comprar.</p>
+    ${parados.length ? parados.map(p=>`<div style="font-size:12.5px;color:#cdd8e4;padding:6px 0;border-top:1px solid rgba(255,255,255,.06)">
+      ${esc(p.nome)} <span style="color:#7d90a5;font-size:11px">· estoque ${p.estoque}</span></div>`).join("")
+      : '<div class="vazio" style="padding:12px">Todos os produtos venderam.</div>'}
+  </div>`;
+}
+
+/* ---------- BASE CRM ---------- */
+function telaCRM(){
+  const cs = DB.clientes;
+  const buscaC = (window._buscaCRM || "").toLowerCase();
+  const lista = cs.filter(c => !buscaC ||
+    (c.nome||"").toLowerCase().includes(buscaC) ||
+    (c.local||"").toLowerCase().includes(buscaC) ||
+    (c.tel||"").includes(buscaC));
+
+  return `
+  <div class="painel-card">
+    <h3>Base CRM <button class="mini-b" id="novoCliente">+ Novo cliente</button></h3>
+    <div class="vd-campo" style="margin-bottom:12px">
+      <input id="buscaCRM" type="text" placeholder="Buscar por nome, local ou telefone..." value="${esc(window._buscaCRM||"")}">
+    </div>
+
+    <div id="formCliente" style="display:none;border:1px solid rgba(197,160,89,.3);border-radius:12px;
+         padding:14px;margin-bottom:14px;background:rgba(197,160,89,.05)">
+      <div class="duas-col">
+        <div class="vd-campo"><label>Nome</label><input id="ncNome" type="text" placeholder="Nome do cliente"></div>
+        <div class="vd-campo"><label>Telefone</label><input id="ncTel" type="tel" placeholder="(32) 99999-9999"></div>
+      </div>
+      <div class="duas-col">
+        <div class="vd-campo"><label>Loja / local</label><input id="ncLocal" type="text" placeholder="Ex: Padaria Central"></div>
+        <div class="vd-campo"><label>Bairro</label><input id="ncBairro" type="text" placeholder="Ex: Centro"></div>
+      </div>
+      <div class="vd-campo"><label>Endereço (rua e número)</label>
+        <input id="ncEnd" type="text" placeholder="Ex: R Halfeld, 500"></div>
+      <div class="duas-col">
+        <div class="vd-campo"><label>Tipo</label>
+          <select id="ncTipo"><option>Prospecto</option><option>Cliente</option><option>Inativo</option></select></div>
+        <div class="vd-campo"><label>Interesse</label>
+          <input id="ncInteresse" type="text" placeholder="Ex: chocolates, pirulito"></div>
+      </div>
+      <div class="vd-campo"><label>Observação</label>
+        <textarea id="ncObs" placeholder="Conversa, melhor horário, o que pediu..."></textarea></div>
+      <button class="vd-btn largo" id="salvarCliente">Cadastrar cliente</button>
+    </div>
+
+    ${lista.length ? lista.map(c=>{
+      const pedidosDo = DB.pedidos.filter(p=>p.cliente===c.nome && p.status!=="Cancelado");
+      const total = pedidosDo.reduce((s,p)=>s+p.total,0);
+      return `<div class="pedido">
+        <div class="cab"><b>${esc(c.nome)}</b>
+          <span class="val" style="font-size:12px">${total>0?brl(total):"—"}</span></div>
+        <div class="meta">
+          ${esc(c.tipo||"Prospecto")}${c.local?" · "+esc(c.local):""}${c.bairro?" · "+esc(c.bairro):""}
+          ${c.tel?"<br>"+esc(c.tel):""}${c.interesse?" · "+esc(c.interesse):""}
+          ${pedidosDo.length?" · "+pedidosDo.length+" pedido(s)":""}
+        </div>
+        ${c.obs?`<div class="meta" style="margin-top:5px">${esc(c.obs)}</div>`:""}
+        <div class="acoes">
+          ${c.tel?`<a class="btn-mini" style="text-decoration:none" href="https://wa.me/55${(c.tel||"").replace(/\D/g,"")}" target="_blank">WhatsApp</a>`:""}
+          <button class="btn-mini" data-cfidel="${c.id}">+ fidelidade</button>
+          <button class="btn-mini perigo" data-cdel="${c.id}">remover</button>
+        </div>
+      </div>`;
+    }).join("") : `<div class="vazio" style="padding:20px">
+      <div style="font-size:34px;margin-bottom:10px">👤+</div>
+      <b style="color:#cdd8e4">Nenhum cliente cadastrado</b><br>
+      Cadastre novos clientes e prospectos para não perder contato.
+    </div>`}
+  </div>`;
+}
+
+/* ---------- pedidos ---------- */
+function telaPedidos(){
+  const ps = DB.pedidos;
+  if(!ps.length) return `<div class="painel-card"><h3>Pedidos</h3>
+    <div class="vazio">Nenhum pedido ainda.<br>Os pedidos feitos pelo catálogo aparecem aqui automaticamente.</div></div>`;
+  const cores = {"Novo":"#ffb489","Separando":"#8fd0ff","Enviado":"#c0b0ff","Entregue":"#5fe08f","Cancelado":"#ff8a7a"};
+  return `<div class="painel-card">
+    <h3>Pedidos <span class="mini-b" style="border:0;color:#8fa3b8">${ps.length} no total</span></h3>
+    ${ps.map(p => `
+      <div class="pedido">
+        <div class="cab">
+          <b>#${p.num} · ${esc(p.cliente)}</b>
+          <span class="val">${brl(p.total)}</span>
+        </div>
+        <div class="meta">
+          ${new Date(p.data).toLocaleString("pt-BR")} · ${esc(p.modo)}
+          ${p.telefone ? " · "+esc(p.telefone) : ""}${p.local ? " · "+esc(p.local) : ""}
+          <br><span style="color:${cores[p.status]||"#fff"};font-weight:600">${esc(p.status)}</span>
+        </div>
+        <div class="it">${p.itens.map(i=>`${i.qtd}× ${esc(i.nome)}`).join(" · ")}</div>
+        ${p.obs ? `<div class="meta" style="margin-top:6px">Obs: ${esc(p.obs)}</div>` : ""}
+        <div class="acoes">
+          ${["Novo","Separando","Enviado","Entregue"].map(s =>
+            `<button class="btn-mini${s===p.status?"":""}" data-pstatus="${p.num}" data-s="${s}"
+              style="${s===p.status?"background:rgba(197,160,89,.25);color:#e3c98f":""}">${s}</button>`).join("")}
+          <button class="btn-mini perigo" data-pcancel="${p.num}">cancelar</button>
+        </div>
+      </div>`).join("")}
+  </div>`;
+}
+
+/* ---------- ajustes ---------- */
+function telaAjustes(){
+  return `
+  <div class="painel-card">
+    <h3>Dados da loja</h3>
+    <div class="vd-campo"><label>Nome que aparece no catálogo</label>
+      <input id="ajNome" type="text" value="${esc(DB.loja.nome)}"></div>
+    <div class="vd-campo"><label>WhatsApp que recebe os pedidos (só números, com 55)</label>
+      <input id="ajWhats" type="tel" value="${esc(DB.loja.whats)}"></div>
+    <div class="vd-campo"><label>Texto do frete</label>
+      <input id="ajFrete" type="text" value="${esc(DB.loja.frete)}"></div>
+    <div class="vd-campo"><label>Nova senha do vendedor (deixe vazio para manter)</label>
+      <input id="ajPin" type="text" maxlength="20" value="" placeholder="trocar senha" autocomplete="off"></div>
+    <button class="vd-btn largo" id="salvarAjustes">Salvar</button>
+  </div>
+
+  <div class="painel-card">
+    <h3>Custos e margem</h3>
+    <p style="font-size:12px;color:#8fa3b8;line-height:1.6;margin:0 0 12px">
+      O custo de cada produto <b style="color:#cdd8e4">não fica no site</b> — assim ninguém
+      que abrir o catálogo vê a sua margem. Se você já tem o arquivo
+      <b style="color:#cdd8e4">custos.json</b>, importe aqui: os custos ficam só neste aparelho
+      e alimentam o CMV e o lucro no Financeiro.
+    </p>
+    <input type="file" id="arqCustos" accept=".json,application/json" style="display:none">
+    <button class="vd-btn" id="btnImportCustos">Importar custos.json</button>
+    <div class="dica" id="dicaCustos"></div>
+  </div>
+
+  <div class="painel-card">
+    <h3>Backup</h3>
+    <p style="font-size:12px;color:#8fa3b8;line-height:1.6;margin:0 0 12px">
+      Preços, estoque e pedidos ficam salvos <b style="color:#cdd8e4">neste aparelho</b>.
+      Baixe um backup antes de trocar de celular ou limpar o navegador.
+    </p>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="vd-btn" id="baixarBackup">Baixar backup</button>
+      <button class="vd-btn ghost" id="restaurarBackup">Restaurar</button>
+      <button class="vd-btn ghost" id="resetarCatalogo">Voltar ao catálogo original</button>
+    </div>
+    <input id="arquivoBackup" type="file" accept=".json" style="display:none">
+  </div>
+
+  <div class="painel-card">
+    <h3>Como funciona</h3>
+    <p style="font-size:12px;color:#8fa3b8;line-height:1.7;margin:0">
+      O pedido do cliente chega no WhatsApp e também é gravado aqui automaticamente.<br><br>
+      <b style="color:#cdd8e4">Limite importante:</b> este painel edita o catálogo deste aparelho.
+      Para as mudanças valerem para todos os clientes, é preciso gerar e publicar o catálogo de novo.
+    </p>
+  </div>`;
+}
+
+/* ---------- eventos do vendedor ---------- */
+function ligarVendedor(){
+  $$("[data-tab-jump]").forEach(b => b.onclick = () => {
+    abaVd = b.dataset.tabJump;
+    $$("#vdAbas .vd-aba").forEach(x => x.classList.toggle("on", x.dataset.tab === abaVd));
+    desenhaVendedor();
+  });
+
+  /* filtro de produtos */
+  const bp = $("#buscaProd");
+  if(bp) bp.oninput = e => {
+    filtroProd = e.target.value;
+    const pos = e.target.selectionStart;
+    desenhaVendedor();
+    const n = $("#buscaProd"); if(n){ n.focus(); n.setSelectionRange(pos,pos); }
+  };
+
+  /* edição inline */
+  $$("[data-campo]").forEach(inp => {
+    inp.onchange = () => {
+      const p = achar(inp.dataset.id);
+      if(!p) return;
+      const v = inp.value === "" ? null : Number(inp.value);
+      p[inp.dataset.campo] = v;
+      salvarDB();
+      if(inp.dataset.campo === "preco" || inp.dataset.campo === "estoque") renderLoja();
+      desenhaVendedor();
+    };
+  });
+
+  /* pausar/ativar */
+  $$("[data-toggle]").forEach(b => b.onclick = () => {
+    const p = achar(b.dataset.toggle);
+    if(!p) return;
+    p.ativo = p.ativo === false;
+    salvarDB(); renderLoja(); desenhaVendedor();
+  });
+
+  /* novo produto */
+  const nb = $("#novoProd");
+  if(nb) nb.onclick = () => {
+    const f = $("#formNovo");
+    f.style.display = f.style.display === "none" ? "block" : "none";
+  };
+  const sn = $("#salvarNovo");
+  if(sn) sn.onclick = () => {
+    const nome = ($("#npNome").value||"").trim();
+    const preco = Number($("#npPreco").value||0);
+    if(!nome || !preco){ alert("Informe o nome e o preço."); return; }
+    const novoId = Math.max(0, ...DB.produtos.map(p=>p.id)) + 1;
+    DB.produtos.push({
+      id: novoId, nome, cat: $("#npCat").value, img: null,
+      preco, custo: Number($("#npCusto").value||0) || null,
+      estoque: Number($("#npEstoque").value||0), ativo: true, ml: null
+    });
+    salvarDB(); renderLoja(); desenhaVendedor();
+  };
+
+  /* status do pedido */
+  $$("[data-pstatus]").forEach(b => b.onclick = () => {
+    const p = DB.pedidos.find(x => String(x.num) === b.dataset.pstatus);
+    if(!p) return;
+    p.status = b.dataset.s;
+    salvarDB(); desenhaVendedor();
+  });
+  $$("[data-pcancel]").forEach(b => b.onclick = () => {
+    const p = DB.pedidos.find(x => String(x.num) === b.dataset.pcancel);
+    if(!p) return;
+    if(!confirm("Cancelar o pedido #"+p.num+"?")) return;
+    p.status = "Cancelado";
+    salvarDB(); desenhaVendedor();
+  });
+
+
+  /* ---------- agenda ---------- */
+  const nv = $("#novaVisita");
+  if(nv) nv.onclick = () => {
+    const f = $("#formVisita");
+    f.style.display = f.style.display === "none" ? "block" : "none";
+  };
+  const selC = $("#nvCliente");
+  if(selC) selC.onchange = () => {
+    const i = selC.value;
+    if(i === "") return;
+    const c = DB.clientes[Number(i)];
+    if(!c) return;
+    if($("#nvNome")) $("#nvNome").value = c.nome + (c.local ? " · " + c.local : "");
+    if($("#nvEnd") && !$("#nvEnd").value){
+      const partes = [c.endereco, c.bairro, "Juiz de Fora"].filter(Boolean);
+      if(partes.length > 1) $("#nvEnd").value = partes.join(", ");
+    }
+  };
+  const sv = $("#salvarVisita");
+  if(sv) sv.onclick = () => {
+    const nome = ($("#nvNome").value||"").trim();
+    const data = $("#nvData").value;
+    if(!nome || !data){ alert("Informe o cliente e a data."); return; }
+    DB.visitas.push({
+      id: "v" + Date.now(), nome, data,
+      hora: $("#nvHora").value || "09:00",
+      tipo: $("#nvTipo").value,
+      assunto: ($("#nvAssunto")?.value||"").trim(),
+      endereco: ($("#nvEnd")?.value||"").trim(),
+      obs: ($("#nvObs").value||"").trim(),
+      status: "Agendada"
+    });
+    salvarDB(); desenhaVendedor();
+  };
+  $$("[data-vfeita]").forEach(b => b.onclick = () => {
+    const v = DB.visitas.find(x => x.id === b.dataset.vfeita);
+    if(v) v.status = "Feita";
+    salvarDB(); desenhaVendedor();
+  });
+  $$("[data-vdel]").forEach(b => b.onclick = () => {
+    DB.visitas = DB.visitas.filter(x => x.id !== b.dataset.vdel);
+    salvarDB(); desenhaVendedor();
+  });
+
+  /* ---------- financeiro ---------- */
+  /* vendas por canal */
+  const nvl = $("#novaVenda");
+  if(nvl) nvl.onclick = () => {
+    const f = $("#formVenda");
+    f.style.display = f.style.display === "none" ? "block" : "none";
+  };
+  const svd = $("#salvarVenda");
+  if(svd) svd.onclick = () => {
+    const valor = Number($("#nvValorV").value||0);
+    if(!valor){ alert("Informe o valor da venda."); return; }
+    DB.vendas = DB.vendas || [];
+    DB.vendas.push({
+      id: "s" + Date.now(),
+      canal: $("#nvCanalV").value,
+      valor,
+      custo: Number($("#nvCustoV").value||0) || null,
+      taxa: Number($("#nvTaxaV").value||0) || null,
+      data: $("#nvDataV").value || hoje()
+    });
+    salvarDB(); desenhaVendedor();
+  };
+  const br = $("#baixarRelatorio");
+  if(br) br.onclick = baixarRelatorio;
+
+  const nd = $("#novaDespesa");
+  if(nd) nd.onclick = () => {
+    const f = $("#formDespesa");
+    f.style.display = f.style.display === "none" ? "block" : "none";
+  };
+  const sd = $("#salvarDespesa");
+  if(sd) sd.onclick = () => {
+    const desc = ($("#ndDesc").value||"").trim();
+    const valor = Number($("#ndValor").value||0);
+    if(!desc || !valor){ alert("Informe descrição e valor."); return; }
+    DB.despesas.push({
+      id: "d" + Date.now(), desc, valor,
+      data: $("#ndData").value || hoje(), tipo: $("#ndTipo").value
+    });
+    salvarDB(); desenhaVendedor();
+  };
+  $$("[data-ddel]").forEach(b => b.onclick = () => {
+    DB.despesas = DB.despesas.filter(x => x.id !== b.dataset.ddel);
+    salvarDB(); desenhaVendedor();
+  });
+
+  /* ---------- fornecedores ---------- */
+  const nf = $("#novoForn");
+  if(nf) nf.onclick = () => {
+    const f = $("#formForn");
+    f.style.display = f.style.display === "none" ? "block" : "none";
+  };
+  const sfo = $("#salvarForn");
+  if(sfo) sfo.onclick = () => {
+    const nome = ($("#nfNome").value||"").trim();
+    if(!nome){ alert("Informe o nome do fornecedor."); return; }
+    DB.fornecedores.push({
+      id: "f" + Date.now(), nome,
+      tel: ($("#nfTel").value||"").trim(),
+      prod: ($("#nfProd").value||"").trim()
+    });
+    salvarDB(); desenhaVendedor();
+  };
+  $$("[data-fdel]").forEach(b => b.onclick = () => {
+    DB.fornecedores = DB.fornecedores.filter(x => x.id !== b.dataset.fdel);
+    salvarDB(); desenhaVendedor();
+  });
+
+  /* ---------- planejamento ---------- */
+  const sm = $("#salvarMeta");
+  if(sm) sm.onclick = () => {
+    DB.metas.mes = Number($("#metaMes").value||0);
+    salvarDB(); desenhaVendedor();
+  };
+
+  /* ---------- CRM ---------- */
+  const nc = $("#novoCliente");
+  if(nc) nc.onclick = () => {
+    const f = $("#formCliente");
+    f.style.display = f.style.display === "none" ? "block" : "none";
+  };
+  const sc = $("#salvarCliente");
+  if(sc) sc.onclick = () => {
+    const nome = ($("#ncNome").value||"").trim();
+    if(!nome){ alert("Informe o nome."); return; }
+    DB.clientes.push({
+      id: "c" + Date.now(), nome,
+      tel: ($("#ncTel").value||"").trim(),
+      local: ($("#ncLocal").value||"").trim(),
+      bairro: ($("#ncBairro").value||"").trim(),
+      endereco: ($("#ncEnd")?.value||"").trim(),
+      tipo: $("#ncTipo").value,
+      interesse: ($("#ncInteresse").value||"").trim(),
+      obs: ($("#ncObs").value||"").trim(),
+      fidelidade: 0
+    });
+    salvarDB(); desenhaVendedor();
+  };
+  const bc = $("#buscaCRM");
+  if(bc) bc.oninput = e => {
+    window._buscaCRM = e.target.value;
+    const pos = e.target.selectionStart;
+    desenhaVendedor();
+    const n = $("#buscaCRM"); if(n){ n.focus(); n.setSelectionRange(pos,pos); }
+  };
+  $$("[data-cfidel]").forEach(b => b.onclick = () => {
+    const c = DB.clientes.find(x => x.id === b.dataset.cfidel);
+    if(c){ c.fidelidade = (c.fidelidade||0) + 1; salvarDB(); desenhaVendedor(); }
+  });
+  $$("[data-cdel]").forEach(b => b.onclick = () => {
+    if(!confirm("Remover este cliente da base?")) return;
+    DB.clientes = DB.clientes.filter(x => x.id !== b.dataset.cdel);
+    salvarDB(); desenhaVendedor();
+  });
+
+  /* ajustes */
+  const sa = $("#salvarAjustes");
+  if(sa) sa.onclick = async () => {
+    DB.loja.nome  = ($("#ajNome").value||"").trim() || "UZI Distribuidora";
+    DB.loja.whats = ($("#ajWhats").value||"").replace(/\D/g,"") || WHATS_PADRAO;
+    DB.loja.frete = ($("#ajFrete").value||"").trim();
+    const novaSenha = ($("#ajPin").value||"").trim();
+    if(novaSenha){
+      if(novaSenha.length < 4){ alert("A senha precisa ter pelo menos 4 caracteres."); return; }
+      DB.loja.pinHash = await hashSenha(novaSenha);
+      DB.loja.pin = null;
+    }
+    salvarDB();
+    alert("Ajustes salvos.");
+    desenhaVendedor();
+  };
+
+  /* importar custos */
+  const bi = $("#btnImportCustos"), ai = $("#arqCustos");
+  if(bi && ai){
+    bi.onclick = () => ai.click();
+    ai.onchange = () => {
+      const f = ai.files && ai.files[0];
+      if(!f) return;
+      const leitor = new FileReader();
+      leitor.onload = () => {
+        try{
+          const mapa = JSON.parse(leitor.result);
+          let n = 0;
+          Object.entries(mapa).forEach(([id, c]) => {
+            const p = DB.produtos.find(x => String(x.id) === String(id));
+            if(p && c != null && c !== ""){ p.custo = Number(c); n++; }
+          });
+          salvarDB();
+          $("#dicaCustos").textContent = n + " custos importados.";
+          desenhaVendedor();
+        }catch(e){
+          $("#dicaCustos").textContent = "Arquivo inválido: precisa ser o custos.json.";
+        }
+      };
+      leitor.readAsText(f);
+    };
+  }
+
+  /* backup */
+  const bb = $("#baixarBackup");
+  if(bb) bb.onclick = () => {
+    const blob = new Blob([JSON.stringify(DB,null,1)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "uzi-backup-" + hoje() + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  const rb = $("#restaurarBackup");
+  if(rb) rb.onclick = () => $("#arquivoBackup").click();
+  const ab = $("#arquivoBackup");
+  if(ab) ab.onchange = e => {
+    const f = e.target.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try{
+        const d = JSON.parse(r.result);
+        if(!d.produtos) throw 0;
+        DB = d; salvarDB(); renderLoja(); desenhaVendedor();
+        alert("Backup restaurado.");
+      }catch(err){ alert("Arquivo inválido."); }
+    };
+    r.readAsText(f);
+  };
+  const rs = $("#resetarCatalogo");
+  if(rs) rs.onclick = () => {
+    if(!confirm("Isso apaga preços, estoque e pedidos. Continuar?")) return;
+    localStorage.removeItem(LS_DB);
+    DB = seed(); salvarDB(); renderLoja(); desenhaVendedor();
+  };
+}
+
+/* =======================================================================
+   INÍCIO
+   ======================================================================= */
+(function iniciar(){
+  const h = (location.hash||"").replace("#","");
+  if(["loja","vendedor"].includes(h)) ir(h);
+  else ir("home");
+  atualizaBarra();
+})();
+</script>
+</body>
+</html>
